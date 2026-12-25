@@ -30,6 +30,7 @@ interface ReelCardProps {
   item: HookStepItem
   isActive: boolean
   isNear: boolean
+  shouldMountIframe: boolean
   activePanel: SlidePanel
   onPanelChange: (panel: SlidePanel) => void
   isLiked: boolean
@@ -56,6 +57,7 @@ export function ReelCard({
   item,
   isActive,
   isNear,
+  shouldMountIframe,
   activePanel,
   onPanelChange,
   isLiked,
@@ -322,21 +324,21 @@ export function ReelCard({
       ref={containerRef}
       data-step-id={item.id}
       data-panel={activePanel}
-      className="relative h-full w-full shrink-0 snap-start snap-always overflow-hidden bg-[#0B0B0E] select-none"
+      className="reel-slot relative h-full w-full shrink-0 snap-start snap-always overflow-hidden bg-[#0B0B0E] select-none"
       style={{ overscrollBehaviorX: 'none' }}
     >
       {/* PANEL 2 (LEFT): TUTORIAL VIDEO PANEL — revealed by sliding RIGHT */}
       <motion.div
         aria-hidden={!isTutorialOpen}
         style={{ x: tutX, scale: tutScale }}
-        className="absolute inset-0 z-20"
+        className="absolute inset-0 z-20 will-change-transform"
       >
         <TutorialPanel
           ref={tutIframeRef}
           item={item}
           isActive={isActive}
           isTutorialVisible={isTutorialOpen || hasMountedTutorial}
-          shouldMountVideo={isNear && (isTutorialOpen || hasMountedTutorial)}
+          shouldMountVideo={isActive && shouldMountIframe && isTutorialOpen}
           isMuted={isMuted}
           isLearned={isLearned}
           isDragging={isDragging}
@@ -354,13 +356,13 @@ export function ReelCard({
       <motion.div
         aria-hidden={isTutorialOpen}
         style={{ x: clipX, scale: clipScale, opacity: clipOpacity }}
-        className="absolute inset-0 z-20"
+        className="absolute inset-0 z-20 will-change-transform"
       >
         <VideoStage
           ref={clipIframeRef}
           videoId={item.clipVideoId}
           title={item.title}
-          shouldMount={isNear}
+          shouldMount={isActive && shouldMountIframe && !isTutorialOpen && isNear}
           autoplay={isActive && !isTutorialOpen && !isPaused}
           mute={isMuted}
           loop={true}

@@ -51,11 +51,13 @@ export default function App() {
   // Fresh random seed every launch so feed is never stuck in the same order!
   const [shuffleSeed, setShuffleSeed] = useState<number>(() => Date.now())
   const [activeIndex, setActiveIndex] = useState(0)
+  const [settledIndex, setSettledIndex] = useState(0)
   const [panelById, setPanelById] = useState<Record<string, SlidePanel>>({})
   const [toast, setToast] = useState<string | null>(null)
 
   const feedRef = useRef<HTMLDivElement | null>(null)
   const toastTimerRef = useRef<number | null>(null)
+  const settleTimerRef = useRef<number | null>(null)
 
   const showToast = useCallback((msg: string) => {
     setToast(msg)
@@ -201,6 +203,17 @@ export default function App() {
     [filteredSteps.length]
   )
 
+  // Debounce heavy YouTube iframe mounting until scroll settles (60fps flicking)
+  useEffect(() => {
+    if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current)
+    settleTimerRef.current = window.setTimeout(() => {
+      setSettledIndex(activeIndex)
+    }, 120)
+    return () => {
+      if (settleTimerRef.current) window.clearTimeout(settleTimerRef.current)
+    }
+  }, [activeIndex])
+
   // Track vertical snap scroll cleanly
   const handleScroll = useCallback(() => {
     const el = feedRef.current
@@ -319,9 +332,6 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {/* L0: Studio ambient floor */}
       <div className="relative h-[100dvh] w-full overflow-hidden bg-[#09090B]">
-        {/* L9: Fixed 2% grain texture (never inside scroll container) */}
-        <div className="film-grain pointer-events-none fixed inset-0 z-70" aria-hidden="true" />
-
         {/* Subtle radial studio spotlight */}
         <div
           className="pointer-events-none fixed inset-0 z-0 opacity-60"
@@ -364,71 +374,84 @@ export default function App() {
                 ref={feedRef}
                 onScroll={handleScroll}
                 data-testid="reel-feed"
-                className="no-scrollbar h-full w-full overflow-y-scroll snap-y snap-mandatory"
+                className="snap-feed no-scrollbar h-full w-full overflow-y-scroll snap-y snap-mandatory"
                 style={{ overscrollBehaviorY: 'contain' }}
               >
-                {filteredSteps.map((item, idx) => (
-                  <ReelCard
-                    key={item.id}
-                    item={item}
-                    isActive={idx === activeIndex}
-                    isNear={Math.abs(idx - activeIndex) <= 1}
-                    activePanel={panelById[item.id] ?? 'clip'}
-                    onPanelChange={(p) =>
-                      setPanelById((prev) => ({ ...prev, [item.id]: p }))
-                    }
-                    isLiked={state.likedIds.includes(item.id)}
-                    isSaved={state.savedIds.includes(item.id)}
-                    isLearned={state.learnedIds.includes(item.id)}
-                    isMuted={state.isMuted}
-                    showPeekHint={idx === 0 && !state.seenPeek && tab === 'fresh'}
-                    onPeekDone={markPeekSeen}
-                    onToggleLike={() => toggleLike(item.id)}
-                    onDoubleTapLike={() => setLiked(item.id, true)}
-                    onToggleSave={() => {
-                      toggleSave(item.id)
-                      showToast(
-                        state.savedIds.includes(item.id)
-                          ? 'Removed from Saved'
-                          : 'Saved hook step'
-                      )
-                    }}
-                    onToggleLearned={() => {
-                      toggleLearned(item.id)
-                      showToast(
-                        state.learnedIds.includes(item.id)
-                          ? 'Marked to practice'
-                          : 'Marked as learned'
-                      )
-                    }}
-                    onToggleMute={toggleMute}
-                    onShare={() => handleShare(item)}
-                    onSkipNext={() => scrollToIndex(idx + 1)}
-                    onHideBroken={() => {
-                      markBroken(item.id)
-                      showToast('Hidden broken video')
-                      // Removing this card pulls the next card into `idx`; keep scroll aligned
-                      window.setTimeout(() => {
-                        if (feedRef.current) {
-                          const targetIdx = Math.min(idx, Math.max(0, filteredSteps.length - 2))
-                          feedRef.current.scrollTo({
-                            top: targetIdx * feedRef.current.clientHeight,
-                            behavior: 'auto',
-                          })
-                          setActiveIndex(targetIdx)
-                        }
-                      }, 40)
-                    }}
-                    onDeleteCustom={
-                      item.isCustom
-                        ? () => {
-                            removeCustomStep(item.id)
-                            showToast('Removed custom step')
+                {filteredSteps.map((item, idx) => {
+                  const isNear = Math.abs(idx - activeIndex) <= 1
+                  if (!isNear) {
+                    return (
+                      <div
+                        key={item.id}
+                        aria-hidden="true"
+                        className="reel-slot h-full w-full shrink-0 snap-start snap-always bg-[#0B0B0E]"
+                      />
+                    )
+                  }
+                  return (
+                    <ReelCard
+                      key={item.id}
+                      item={item}
+                      isActive={idx === activeIndex}
+                      isNear={isNear}
+                      shouldMountIframe={idx === settledIndex}
+                      activePanel={panelById[item.id] ?? 'clip'}
+                      onPanelChange={(p) =>
+                        setPanelById((prev) => ({ ...prev, [item.id]: p }))
+                      }
+                      isLiked={state.likedIds.includes(item.id)}
+                      isSaved={state.savedIds.includes(item.id)}
+                      isLearned={state.learnedIds.includes(item.id)}
+                      isMuted={state.isMuted}
+                      showPeekHint={idx === 0 && !state.seenPeek && tab === 'fresh'}
+                      onPeekDone={markPeekSeen}
+                      onToggleLike={() => toggleLike(item.id)}
+                      onDoubleTapLike={() => setLiked(item.id, true)}
+                      onToggleSave={() => {
+                        toggleSave(item.id)
+                        showToast(
+                          state.savedIds.includes(item.id)
+                            ? 'Removed from Saved'
+                            : 'Saved hook step'
+                        )
+                      }}
+                      onToggleLearned={() => {
+                        toggleLearned(item.id)
+                        showToast(
+                          state.learnedIds.includes(item.id)
+                            ? 'Marked to practice'
+                            : 'Marked as learned'
+                        )
+                      }}
+                      onToggleMute={toggleMute}
+                      onShare={() => handleShare(item)}
+                      onSkipNext={() => scrollToIndex(idx + 1)}
+                      onHideBroken={() => {
+                        markBroken(item.id)
+                        showToast('Hidden broken video')
+                        // Removing this card pulls the next card into `idx`; keep scroll aligned
+                        window.setTimeout(() => {
+                          if (feedRef.current) {
+                            const targetIdx = Math.min(idx, Math.max(0, filteredSteps.length - 2))
+                            feedRef.current.scrollTo({
+                              top: targetIdx * feedRef.current.clientHeight,
+                              behavior: 'auto',
+                            })
+                            setActiveIndex(targetIdx)
                           }
-                        : undefined
-                    }
-                  />
-                ))}
+                        }, 40)
+                      }}
+                      onDeleteCustom={
+                        item.isCustom
+                          ? () => {
+                              removeCustomStep(item.id)
+                              showToast('Removed custom step')
+                            }
+                          : undefined
+                      }
+                    />
+                  )
+                })}
 
                 {/* End-of-feed HackerTube refresh card */}
                 <section className="flex h-full w-full shrink-0 snap-start snap-always flex-col items-center justify-center bg-[#0B0B0E] px-8 text-center">

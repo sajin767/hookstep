@@ -7,10 +7,9 @@
   --bg-elevated: #18181B;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glass: rgba(255, 255, 255, 0.10);
-  --glass-bg: rgba(17, 17, 20, 0.58);
-  --glass-bg-strong: rgba(17, 17, 20, 0.78);
-  --glass-refract: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --glass-bg: rgba(15, 15, 19, 0.72);
+  --glass-bg-strong: rgba(15, 15, 19, 0.86);
 
   --text-primary: #F4F4F5;
   --text-secondary: #A1A1AA;
@@ -24,7 +23,7 @@
   --scrim-top: linear-gradient(180deg, rgba(9, 9, 11, 0.68) 0%, rgba(9, 9, 11, 0.22) 55%, rgba(9, 9, 11, 0) 100%);
   --scrim-bottom: linear-gradient(0deg, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.56) 44%, rgba(9, 9, 11, 0) 100%);
   --shadow-device: 0 32px 80px -20px rgba(9, 9, 11, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --shadow-pill: 0 8px 24px -6px rgba(9, 9, 11, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --shadow-pill: 0 6px 18px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 @layer base {
@@ -40,6 +39,7 @@
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow: hidden;
     overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -52,24 +52,36 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Zero-blur GPU-cheap glass for scrolling card controls (silky 60fps on Android WebView) */
 .liquid-glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid var(--border-glass);
   box-shadow: var(--shadow-pill);
 }
 
+/* Light blur reserved strictly for fixed overlays / modals / top toast */
 .liquid-glass-strong {
   background: var(--glass-bg-strong);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border-glass);
   box-shadow: var(--shadow-pill);
 }
 
 .device-frame {
   box-shadow: var(--shadow-device);
+}
+
+/* Hardware-composited smooth vertical snap feed */
+.snap-feed {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
+  transform: translateZ(0);
+}
+
+.reel-slot {
+  contain: layout paint style;
+  transform: translateZ(0);
 }
 
 /* Hide scrollbars cleanly while keeping smooth snap scroll */
@@ -79,12 +91,6 @@
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-/* Subtle fixed film grain overlay (never inside scroll containers) */
-.film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.022;
 }
 
 /* Hardware-accelerated skeleton shimmer */
@@ -128,6 +134,7 @@
 
 .vinyl-spin {
   animation: vinylSpin 7s linear infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

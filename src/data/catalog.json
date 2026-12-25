@@ -1,7 +1,7 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-25T19:58:14.765423Z",
-  "count": 59,
+  "version": 3,
+  "updatedAt": "2026-12-25T20:10:30.728687Z",
+  "count": 49,
   "items": [
     {
       "id": "kala-chashma",
@@ -74,76 +74,6 @@
       ]
     },
     {
-      "id": "naatu-naatu",
-      "title": "Naatu Naatu Cross",
-      "song": "Naatu Naatu",
-      "artist": "Rahul Sipligunj & Kaala Bhairava",
-      "creatorHandle": "@rrr.steps",
-      "tutorialCreator": "Vijay Prabhakar",
-      "style": "South Indian",
-      "difficulty": "Sharp",
-      "bpm": 145,
-      "durationLabel": "0:31",
-      "likesBase": 512470,
-      "clipVideoId": "CuC00GUDJsU",
-      "tutorialVideoId": "FcjWFEX9rQw",
-      "clipNote": "Stay low on the balls of your feet and lock elbows near your ribs.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Spring both feet wide, snap knees inward and drop low."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Flick right heel behind left calf with a crisp pump of elbows."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Mirror quickly: left heel behind right calf, torso upright."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Double-time kick out-in-out and land wide to repeat."
-        }
-      ]
-    },
-    {
-      "id": "bts-dynamite",
-      "title": "Dynamite Disco Point",
-      "song": "Dynamite",
-      "artist": "BTS",
-      "creatorHandle": "@ily.bangtan7",
-      "tutorialCreator": "Ellen and Brian",
-      "style": "K-Pop",
-      "difficulty": "Beginner",
-      "bpm": 114,
-      "durationLabel": "0:26",
-      "likesBase": 367290,
-      "clipVideoId": "LJwcuq-z1KY",
-      "tutorialVideoId": "X_-uFBts7R8",
-      "clipNote": "Bounce through the knees first; the finger point follows half a beat after.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Kick right foot out, point diagonally high-right then drop hip."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Brush hair line with palm while pivoting both feet left."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Double shoulder shimmy down-up on the bass hit."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Kick left-right into a clean side step facing center."
-        }
-      ]
-    },
-    {
       "id": "tyla-water",
       "title": "Water Wave Drop",
       "song": "Water",
@@ -179,72 +109,37 @@
       ]
     },
     {
-      "id": "apt-rose-bruno",
-      "title": "APT Stack Groove",
-      "song": "APT.",
-      "artist": "ROSE & Bruno Mars",
-      "creatorHandle": "@roses_are_rosie",
-      "tutorialCreator": "Ana Bensig",
-      "style": "Pop",
-      "difficulty": "Beginner",
-      "bpm": 149,
-      "durationLabel": "0:20",
-      "likesBase": 641530,
-      "clipVideoId": "ekr2nIex040",
-      "tutorialVideoId": "zgM_WKCjq6Y",
-      "clipNote": "Stacked hands pulse right on every 'apateu' chant with playful head nod.",
+      "id": "naatu-naatu",
+      "title": "Naatu Naatu Cross",
+      "song": "Naatu Naatu",
+      "artist": "Rahul Sipligunj & Kaala Bhairava",
+      "creatorHandle": "@rrr.steps",
+      "tutorialCreator": "Vijay Prabhakar",
+      "style": "South Indian",
+      "difficulty": "Sharp",
+      "bpm": 145,
+      "durationLabel": "0:31",
+      "likesBase": 512470,
+      "clipVideoId": "CuC00GUDJsU",
+      "tutorialVideoId": "FcjWFEX9rQw",
+      "clipNote": "Stay low on the balls of your feet and lock elbows near your ribs.",
       "isGem": false,
       "counts": [
         {
           "count": "1 - 2",
-          "cue": "Stack hands flat in front of chest, alternate top hand twice."
+          "cue": "Spring both feet wide, snap knees inward and drop low."
         },
         {
           "count": "3 - 4",
-          "cue": "Bounce feet side-to-side while nodding to the high beat."
+          "cue": "Flick right heel behind left calf with a crisp pump of elbows."
         },
         {
           "count": "5 - 6",
-          "cue": "Spin forearms open, then clap-tap into shoulder rock."
+          "cue": "Mirror quickly: left heel behind right calf, torso upright."
         },
         {
           "count": "7 - 8",
-          "cue": "Point left-right and hop back to starting stance."
-        }
-      ]
-    },
-    {
-      "id": "slickback-airwalk",
-      "title": "Slickback Airwalk",
-      "song": "A Pimp Named Slickback",
-      "artist": "Lakim (Edit)",
-      "creatorHandle": "@judefz.moves",
-      "tutorialCreator": "Slickback Kid",
-      "style": "Hip-Hop",
-      "difficulty": "Sharp",
-      "bpm": 126,
-      "durationLabel": "0:19",
-      "likesBase": 472810,
-      "clipVideoId": "DCHfDr_OsVo",
-      "tutorialVideoId": "-sH0rbYdzmA",
-      "clipNote": "Keep your head height dead level. Still upper body creates the float illusion.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Slide back foot flat while lifting front knee slightly."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Swap feet mid-hop without letting your torso bounce."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Keep trailing foot skimming millimeters above the floor."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Travel diagonally across camera frame to maximize illusion."
+          "cue": "Double-time kick out-in-out and land wide to repeat."
         }
       ]
     },
@@ -284,18 +179,53 @@
       ]
     },
     {
+      "id": "bts-dynamite",
+      "title": "Dynamite Disco Point",
+      "song": "Dynamite",
+      "artist": "BTS",
+      "creatorHandle": "@kaashvimittal",
+      "tutorialCreator": "Ellen and Brian",
+      "style": "K-Pop",
+      "difficulty": "Beginner",
+      "bpm": 114,
+      "durationLabel": "1:08",
+      "likesBase": 12000,
+      "clipVideoId": "6eEIz8LnsIE",
+      "tutorialVideoId": "X_-uFBts7R8",
+      "clipNote": "Bounce through the knees first; the finger point follows half a beat after.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Kick right foot out, point diagonally high-right then drop hip."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Brush hair line with palm while pivoting both feet left."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Double shoulder shimmy down-up on the bass hit."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Kick left-right into a clean side step facing center."
+        }
+      ]
+    },
+    {
       "id": "what-jhumka",
       "title": "What Jhumka Swing",
       "song": "What Jhumka?",
       "artist": "Arijit Singh & Jonita Gandhi",
-      "creatorHandle": "@aliaabhatt",
+      "creatorHandle": "@boomoveschoreograp",
       "tutorialCreator": "Poonam Lunthi",
       "style": "Bollywood",
       "difficulty": "Beginner",
       "bpm": 122,
-      "durationLabel": "0:21",
-      "likesBase": 329100,
-      "clipVideoId": "pPqm5j7Buf4",
+      "durationLabel": "1:09",
+      "likesBase": 12000,
+      "clipVideoId": "hdxS6ZfOHqg",
       "tutorialVideoId": "22tg7WIdHYw",
       "clipNote": "Lean into the hip sway and hit the earring tap with big eye focus.",
       "isGem": false,
@@ -319,19 +249,54 @@
       ]
     },
     {
+      "id": "slickback-airwalk",
+      "title": "Slickback Airwalk",
+      "song": "A Pimp Named Slickback",
+      "artist": "Lakim (Edit)",
+      "creatorHandle": "@judefz.moves",
+      "tutorialCreator": "Slickback Kid",
+      "style": "Hip-Hop",
+      "difficulty": "Sharp",
+      "bpm": 126,
+      "durationLabel": "0:19",
+      "likesBase": 12000,
+      "clipVideoId": "DCHfDr_OsVo",
+      "tutorialVideoId": "-sH0rbYdzmA",
+      "clipNote": "Keep your head height dead level. Still upper body creates the float illusion.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Slide back foot flat while lifting front knee slightly."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Swap feet mid-hop without letting your torso bounce."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Keep trailing foot skimming millimeters above the floor."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Travel diagonally across camera frame to maximize illusion."
+        }
+      ]
+    },
+    {
       "id": "badtameez-dil",
       "title": "Badtameez Dil Pop",
       "song": "Badtameez Dil",
       "artist": "Benny Dayal & Shefali Alvares",
       "creatorHandle": "@pinki.choreo",
-      "tutorialCreator": "Poonam Lunthi",
+      "tutorialCreator": "Vinay Sankhe",
       "style": "Bollywood",
       "difficulty": "Intermediate",
       "bpm": 124,
       "durationLabel": "0:23",
       "likesBase": 256780,
       "clipVideoId": "IFgoRm40rJI",
-      "tutorialVideoId": "mO0ud2O12LE",
+      "tutorialVideoId": "g6bZ3RKHzts",
       "clipNote": "Keep the elbows wide and crisp; attitude makes the simple footwork hit hard.",
       "isGem": false,
       "counts": [
@@ -359,14 +324,14 @@
       "song": "Chammak Challo",
       "artist": "Akon & Hamsika Iyer",
       "creatorHandle": "@niketparikh",
-      "tutorialCreator": "T-Series",
+      "tutorialCreator": "Ajay Poptron Tutorial",
       "style": "Bollywood",
       "difficulty": "Beginner",
       "bpm": 116,
       "durationLabel": "1:06",
       "likesBase": 12000,
       "clipVideoId": "M201fGaGqbA",
-      "tutorialVideoId": "oAVhUAaVCVQ",
+      "tutorialVideoId": "DLY1xyZD5-A",
       "clipNote": "Tight chest pop and classic hip flick straight on the beat.",
       "isGem": false,
       "counts": [
@@ -394,14 +359,14 @@
       "song": "Sher Khul Gaye",
       "artist": "Vishal-Shekhar",
       "creatorHandle": "@gmdancecentre",
-      "tutorialCreator": "T-Series",
+      "tutorialCreator": "Vicky Patel Dance",
       "style": "Bollywood",
       "difficulty": "Beginner",
       "bpm": 128,
       "durationLabel": "1:35",
       "likesBase": 74544,
       "clipVideoId": "IGBFpi_uQIc",
-      "tutorialVideoId": "exdsbFvhocI",
+      "tutorialVideoId": "ahMZOXfsb0c",
       "clipNote": "Big chest bounce with clean side-step arm swing.",
       "isGem": false,
       "counts": [
@@ -429,120 +394,15 @@
       "song": "Aankh Marey",
       "artist": "Neha Kakkar & Mika Singh",
       "creatorHandle": "@deepaktulsyan",
-      "tutorialCreator": "All About Archi",
+      "tutorialCreator": "Shlok Kushwaha",
       "style": "Bollywood",
       "difficulty": "Beginner",
       "bpm": 132,
       "durationLabel": "1:14",
       "likesBase": 950000,
       "clipVideoId": "h9ALWwF4it0",
-      "tutorialVideoId": "UfdLFpPUYfM",
+      "tutorialVideoId": "iW9ylR6JDnI",
       "clipNote": "Playful double-hop with a quick wink-level shoulder shrug.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "aaj-ki-raat",
-      "title": "Aaj Ki Raat Sway",
-      "song": "Aaj Ki Raat",
-      "artist": "Madhubanti Bagchi & Divya Kumar",
-      "creatorHandle": "@yushpndey",
-      "tutorialCreator": "Vartika Saini",
-      "style": "Bollywood",
-      "difficulty": "Intermediate",
-      "bpm": 112,
-      "durationLabel": "0:53",
-      "likesBase": 344957,
-      "clipVideoId": "ljbCqbwyxho",
-      "tutorialVideoId": "iBc8lieFhJo",
-      "clipNote": "Smooth waist roll paired with expressive wrist turns.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "ghungroo",
-      "title": "Ghungroo Footwork",
-      "song": "Ghungroo",
-      "artist": "Arijit Singh & Shilpa Rao",
-      "creatorHandle": "@jamescombomarino",
-      "tutorialCreator": "Deepak Tulsyan",
-      "style": "Bollywood",
-      "difficulty": "Beginner",
-      "bpm": 118,
-      "durationLabel": "1:19",
-      "likesBase": 846304,
-      "clipVideoId": "MTGWvywzzEU",
-      "tutorialVideoId": "un2oENp1hJk",
-      "clipNote": "Crisp side heel-toe glide with relaxed swaying shoulders.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "jhoome-jo-pathaan",
-      "title": "Jhoome Jo Pathaan Slide",
-      "song": "Jhoome Jo Pathaan",
-      "artist": "Arijit Singh & Sukriti Kakar",
-      "creatorHandle": "@jddancetutorial",
-      "tutorialCreator": "Deepak Tulsyan",
-      "style": "Bollywood",
-      "difficulty": "Intermediate",
-      "bpm": 104,
-      "durationLabel": "1:04",
-      "likesBase": 12000,
-      "clipVideoId": "OIzqNdSGyU4",
-      "tutorialVideoId": "uUGew2W87cU",
-      "clipNote": "Keep shoulders angled and snap the low step on the snare.",
       "isGem": false,
       "counts": [
         {
@@ -599,19 +459,54 @@
       ]
     },
     {
+      "id": "jhoome-jo-pathaan",
+      "title": "Jhoome Jo Pathaan Slide",
+      "song": "Jhoome Jo Pathaan",
+      "artist": "Arijit Singh & Sukriti Kakar",
+      "creatorHandle": "@jddancetutorial",
+      "tutorialCreator": "Ajay Poptron Tutorial",
+      "style": "Bollywood",
+      "difficulty": "Intermediate",
+      "bpm": 104,
+      "durationLabel": "1:04",
+      "likesBase": 12000,
+      "clipVideoId": "OIzqNdSGyU4",
+      "tutorialVideoId": "svo38eo8W2c",
+      "clipNote": "Keep shoulders angled and snap the low step on the snare.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Mark the footwork only first; keep arms loose at your sides."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Layer the signature hand/shoulder accent right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
       "id": "nachde-ne-saare",
       "title": "Nachde Ne Saare Pop",
       "song": "Nachde Ne Saare",
       "artist": "Jasleen Royal & Harshdeep Kaur",
       "creatorHandle": "@manzilweddingchore",
-      "tutorialCreator": "Zee Music Company",
+      "tutorialCreator": "The Movers",
       "style": "Bollywood",
       "difficulty": "Beginner",
       "bpm": 124,
       "durationLabel": "0:53",
       "likesBase": 47263,
       "clipVideoId": "GmXdqeTa73g",
-      "tutorialVideoId": "HgIW7P4dsXU",
+      "tutorialVideoId": "F2SRqUQtIvw",
       "clipNote": "Easy wedding staple: keep hands open and bounce lightly.",
       "isGem": false,
       "counts": [
@@ -639,14 +534,14 @@
       "song": "Lutt Putt Gaya",
       "artist": "Arijit Singh",
       "creatorHandle": "@geetabagdwal",
-      "tutorialCreator": "SANJU DANCE ACADEMY OFFICIAL",
+      "tutorialCreator": "Lucky Dance Academy",
       "style": "Bollywood",
       "difficulty": "Beginner",
       "bpm": 110,
       "durationLabel": "1:35",
       "likesBase": 327279,
       "clipVideoId": "r9_kEZtH5IE",
-      "tutorialVideoId": "mFcGZWPmlHE",
+      "tutorialVideoId": "34XMvaNdNw8",
       "clipNote": "Light playful hops with open arms and clean grin.",
       "isGem": true,
       "counts": [
@@ -674,14 +569,14 @@
       "song": "Chaleya",
       "artist": "Arijit Singh & Shilpa Rao",
       "creatorHandle": "@bhavyasinghkushwah",
-      "tutorialCreator": "AJ DanceFit ",
+      "tutorialCreator": "Ajay Poptron Tutorial",
       "style": "Bollywood",
       "difficulty": "Beginner",
       "bpm": 118,
       "durationLabel": "1:26",
       "likesBase": 59018,
       "clipVideoId": "EZ470Lj1MAQ",
-      "tutorialVideoId": "_Iq4ENgHZTI",
+      "tutorialVideoId": "d6MAa92GAX4",
       "clipNote": "Breezy side sway; lead with the elbow before the hip.",
       "isGem": false,
       "counts": [
@@ -704,125 +599,20 @@
       ]
     },
     {
-      "id": "kar-gayi-chull",
-      "title": "Kar Gayi Chull Bounce",
-      "song": "Kar Gayi Chull",
-      "artist": "Badshah & Fazilpuria",
-      "creatorHandle": "@tesher",
-      "tutorialCreator": "Sony Music India",
+      "id": "ghungroo",
+      "title": "Ghungroo Footwork",
+      "song": "Ghungroo",
+      "artist": "Arijit Singh & Shilpa Rao",
+      "creatorHandle": "@nachledanceacademy",
+      "tutorialCreator": "Dance FreaX",
       "style": "Bollywood",
       "difficulty": "Beginner",
-      "bpm": 126,
-      "durationLabel": "1:35",
-      "likesBase": 898452,
-      "clipVideoId": "8BEsBrfq9wQ",
-      "tutorialVideoId": "NTHz9ephYTw",
-      "clipNote": "Classic elbow-pump bounce, dead easy for any floor.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "tamma-tamma",
-      "title": "Tamma Tamma Shuffle",
-      "song": "Tamma Tamma Again",
-      "artist": "Bappi Lahiri & Badshah",
-      "creatorHandle": "@teamnaach",
-      "tutorialCreator": "T-Series Bollywood Classics",
-      "style": "Bollywood",
-      "difficulty": "Sharp",
-      "bpm": 128,
-      "durationLabel": "1:18",
-      "likesBase": 196354,
-      "clipVideoId": "326EH5nKZjw",
-      "tutorialVideoId": "Xs5k7d6kzh8",
-      "clipNote": "Fast retro foot shuffle with crisp alternating arm locks.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "rowdy-baby",
-      "title": "Rowdy Baby Shuffle",
-      "song": "Rowdy Baby",
-      "artist": "Dhanush & Dhee",
-      "creatorHandle": "@roslindiaries",
-      "tutorialCreator": "Shrikant Sawant",
-      "style": "South Indian",
-      "difficulty": "Intermediate",
-      "bpm": 130,
-      "durationLabel": "0:30",
+      "bpm": 118,
+      "durationLabel": "1:04",
       "likesBase": 12000,
-      "clipVideoId": "r1Kf1pYI_gI",
-      "tutorialVideoId": "4ybYXhBL-BU",
-      "clipNote": "Loose knees make the rapid heel-toe bounce look effortless.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "arabic-kuthu",
-      "title": "Arabic Kuthu Halamithi",
-      "song": "Arabic Kuthu",
-      "artist": "Anirudh & Jonita Gandhi",
-      "creatorHandle": "@vishallondhe",
-      "tutorialCreator": "Sun TV",
-      "style": "South Indian",
-      "difficulty": "Beginner",
-      "bpm": 125,
-      "durationLabel": "1:14",
-      "likesBase": 122328,
-      "clipVideoId": "FdwSRM2QV7M",
-      "tutorialVideoId": "KUN5Uf9mObQ",
-      "clipNote": "Signature hand-roll plus crisp shoulder shake on the hook.",
+      "clipVideoId": "3M0gKJ7M5Xs",
+      "tutorialVideoId": "7hyEma2Dwcg",
+      "clipNote": "Crisp side heel-toe glide with relaxed swaying shoulders.",
       "isGem": false,
       "counts": [
         {
@@ -914,20 +704,90 @@
       ]
     },
     {
-      "id": "oo-antava",
-      "title": "Oo Antava Sway",
-      "song": "Oo Antava",
-      "artist": "Indravathi Chauhan",
-      "creatorHandle": "@sankharavam",
-      "tutorialCreator": "Aditya Music",
+      "id": "kar-gayi-chull",
+      "title": "Kar Gayi Chull Bounce",
+      "song": "Kar Gayi Chull",
+      "artist": "Badshah & Fazilpuria",
+      "creatorHandle": "@paipadancemusiccla",
+      "tutorialCreator": "Rockstar Dance Studios",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 126,
+      "durationLabel": "0:47",
+      "likesBase": 12000,
+      "clipVideoId": "D0cgkO0f-LA",
+      "tutorialVideoId": "jcA2umXbVlo",
+      "clipNote": "Classic elbow-pump bounce, dead easy for any floor.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Mark the footwork only first; keep arms loose at your sides."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Layer the signature hand/shoulder accent right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
+      "id": "tamma-tamma",
+      "title": "Tamma Tamma Shuffle",
+      "song": "Tamma Tamma Again",
+      "artist": "Bappi Lahiri & Badshah",
+      "creatorHandle": "@teamnaach",
+      "tutorialCreator": "Shuffle With Akanksha",
+      "style": "Bollywood",
+      "difficulty": "Sharp",
+      "bpm": 128,
+      "durationLabel": "1:18",
+      "likesBase": 196354,
+      "clipVideoId": "326EH5nKZjw",
+      "tutorialVideoId": "DRSreHsePl4",
+      "clipNote": "Fast retro foot shuffle with crisp alternating arm locks.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Mark the footwork only first; keep arms loose at your sides."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Layer the signature hand/shoulder accent right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
+      "id": "rowdy-baby",
+      "title": "Rowdy Baby Shuffle",
+      "song": "Rowdy Baby",
+      "artist": "Dhanush & Dhee",
+      "creatorHandle": "@roslindiaries",
+      "tutorialCreator": "Dance With Miss Priya",
       "style": "South Indian",
       "difficulty": "Intermediate",
-      "bpm": 122,
-      "durationLabel": "0:59",
-      "likesBase": 352530,
-      "clipVideoId": "4Fk7c7biUdI",
-      "tutorialVideoId": "u_wB6byrl5k",
-      "clipNote": "Sharp isolated hip hits with strong posture and gaze.",
+      "bpm": 130,
+      "durationLabel": "0:30",
+      "likesBase": 12000,
+      "clipVideoId": "r1Kf1pYI_gI",
+      "tutorialVideoId": "4K2MV7NLRfU",
+      "clipNote": "Loose knees make the rapid heel-toe bounce look effortless.",
       "isGem": false,
       "counts": [
         {
@@ -949,55 +809,20 @@
       ]
     },
     {
-      "id": "kurchi-madathapetti",
-      "title": "Kurchi Madathapetti Hit",
-      "song": "Kurchi Madathapetti",
-      "artist": "Thaman S & Sahiti",
-      "creatorHandle": "@shashihiwrale",
-      "tutorialCreator": "Nainika Thanaya",
-      "style": "South Indian",
-      "difficulty": "Sharp",
-      "bpm": 138,
-      "durationLabel": "1:21",
-      "likesBase": 435049,
-      "clipVideoId": "gOgPRvK3lfE",
-      "tutorialVideoId": "zh8i9dXK6i8",
-      "clipNote": "High-energy mass footwork; keep elbows close and hit low.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "srivalli",
-      "title": "Srivalli Drop Step",
-      "song": "Srivalli",
-      "artist": "Sid Sriram",
-      "creatorHandle": "@abhijaindanceworld",
-      "tutorialCreator": "abhi jain dance world",
+      "id": "arabic-kuthu",
+      "title": "Arabic Kuthu Halamithi",
+      "song": "Arabic Kuthu",
+      "artist": "Anirudh & Jonita Gandhi",
+      "creatorHandle": "@vishallondhe",
+      "tutorialCreator": "ASquare Crew",
       "style": "South Indian",
       "difficulty": "Beginner",
-      "bpm": 96,
-      "durationLabel": "1:12",
-      "likesBase": 18875,
-      "clipVideoId": "U_Nhw1GdrFg",
-      "tutorialVideoId": "VyqJ9v5BP4U",
-      "clipNote": "Relaxed heel drag with the iconic low shoulder tilt.",
+      "bpm": 125,
+      "durationLabel": "1:14",
+      "likesBase": 122328,
+      "clipVideoId": "FdwSRM2QV7M",
+      "tutorialVideoId": "lpCgiLxVVmE",
+      "clipNote": "Signature hand-roll plus crisp shoulder shake on the hook.",
       "isGem": false,
       "counts": [
         {
@@ -1054,6 +879,111 @@
       ]
     },
     {
+      "id": "srivalli",
+      "title": "Srivalli Drop Step",
+      "song": "Srivalli",
+      "artist": "Sid Sriram",
+      "creatorHandle": "@abhijaindanceworld",
+      "tutorialCreator": "abhi jain dance world",
+      "style": "South Indian",
+      "difficulty": "Beginner",
+      "bpm": 96,
+      "durationLabel": "1:12",
+      "likesBase": 18875,
+      "clipVideoId": "U_Nhw1GdrFg",
+      "tutorialVideoId": "VyqJ9v5BP4U",
+      "clipNote": "Relaxed heel drag with the iconic low shoulder tilt.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Mark the footwork only first; keep arms loose at your sides."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Layer the signature hand/shoulder accent right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
+      "id": "kurchi-madathapetti",
+      "title": "Kurchi Madathapetti Hit",
+      "song": "Kurchi Madathapetti",
+      "artist": "Thaman S & Sahiti",
+      "creatorHandle": "@shashihiwrale",
+      "tutorialCreator": "Aravind Arru",
+      "style": "South Indian",
+      "difficulty": "Sharp",
+      "bpm": 138,
+      "durationLabel": "1:21",
+      "likesBase": 435049,
+      "clipVideoId": "gOgPRvK3lfE",
+      "tutorialVideoId": "PVd45W4qT_M",
+      "clipNote": "High-energy mass footwork; keep elbows close and hit low.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Mark the footwork only first; keep arms loose at your sides."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Layer the signature hand/shoulder accent right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
+      "id": "oo-antava",
+      "title": "Oo Antava Sway",
+      "song": "Oo Antava",
+      "artist": "Indravathi Chauhan",
+      "creatorHandle": "@sankharavam",
+      "tutorialCreator": "abhi jain dance world",
+      "style": "South Indian",
+      "difficulty": "Intermediate",
+      "bpm": 122,
+      "durationLabel": "0:59",
+      "likesBase": 352530,
+      "clipVideoId": "4Fk7c7biUdI",
+      "tutorialVideoId": "bUfitnEqUOQ",
+      "clipNote": "Sharp isolated hip hits with strong posture and gaze.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Mark the footwork only first; keep arms loose at your sides."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Layer the signature hand/shoulder accent right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
       "id": "illuminati",
       "title": "Illuminati Mass Bounce",
       "song": "Illuminati",
@@ -1066,78 +996,8 @@
       "durationLabel": "0:53",
       "likesBase": 125117,
       "clipVideoId": "wRdBlpp3-kc",
-      "tutorialVideoId": "BjKk9dOOOWE",
+      "tutorialVideoId": "kD_vk9ykKv8",
       "clipNote": "Punchy shoulder bounce matched to the heavy Malayalam drop.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "daavudi",
-      "title": "Daavudi Power Step",
-      "song": "Daavudi",
-      "artist": "Nakash Aziz & Akasa",
-      "creatorHandle": "@23karatstudioz",
-      "tutorialCreator": "T-Series Telugu",
-      "style": "South Indian",
-      "difficulty": "Sharp",
-      "bpm": 136,
-      "durationLabel": "0:51",
-      "likesBase": 12000,
-      "clipVideoId": "yr8zYhS0ayI",
-      "tutorialVideoId": "QQwDeJFSVvc",
-      "clipNote": "Fast synchronized double-step with tight torso control.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "kanimaa",
-      "title": "Kanimaa Vibe Step",
-      "song": "Kanimaa",
-      "artist": "Santhosh Narayanan",
-      "creatorHandle": "@teamthantra",
-      "tutorialCreator": "T-Series Tamil",
-      "style": "South Indian",
-      "difficulty": "Intermediate",
-      "bpm": 118,
-      "durationLabel": "1:32",
-      "likesBase": 12000,
-      "clipVideoId": "HBgr38_Em2o",
-      "tutorialVideoId": "5CEXL8kfGL4",
-      "clipNote": "Groove deep into the bend and keep the hand accent sharp.",
       "isGem": true,
       "counts": [
         {
@@ -1164,16 +1024,86 @@
       "song": "Softly",
       "artist": "Karan Aujla & Ikky",
       "creatorHandle": "@khyatisahdev",
-      "tutorialCreator": "Bhangra Empire",
+      "tutorialCreator": "Ajay Poptron Tutorial",
       "style": "Punjabi",
       "difficulty": "Beginner",
       "bpm": 108,
       "durationLabel": "1:11",
       "likesBase": 386281,
       "clipVideoId": "ERjuKFvkwUk",
-      "tutorialVideoId": "U4BQVJ7KBw8",
+      "tutorialVideoId": "o0FEe5cPk5Y",
       "clipNote": "Chill shoulder groove; let the head nod carry the beat.",
       "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Mark the footwork only first; keep arms loose at your sides."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Layer the signature hand/shoulder accent right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
+      "id": "kanimaa",
+      "title": "Kanimaa Vibe Step",
+      "song": "Kanimaa",
+      "artist": "Santhosh Narayanan",
+      "creatorHandle": "@teamthantra",
+      "tutorialCreator": "Sherif Moves",
+      "style": "South Indian",
+      "difficulty": "Intermediate",
+      "bpm": 118,
+      "durationLabel": "1:32",
+      "likesBase": 12000,
+      "clipVideoId": "HBgr38_Em2o",
+      "tutorialVideoId": "VJEqJWeo_p0",
+      "clipNote": "Groove deep into the bend and keep the hand accent sharp.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Mark the footwork only first; keep arms loose at your sides."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Layer the signature hand/shoulder accent right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
+      "id": "daavudi",
+      "title": "Daavudi Power Step",
+      "song": "Daavudi",
+      "artist": "Nakash Aziz & Akasa",
+      "creatorHandle": "@theidals",
+      "tutorialCreator": "Aravind Arru",
+      "style": "South Indian",
+      "difficulty": "Sharp",
+      "bpm": 136,
+      "durationLabel": "0:58",
+      "likesBase": 12000,
+      "clipVideoId": "mJ182s5IhFQ",
+      "tutorialVideoId": "zFHeKIGMhdc",
+      "clipNote": "Fast synchronized double-step with tight torso control.",
+      "isGem": true,
       "counts": [
         {
           "count": "1 - 2",
@@ -1199,156 +1129,16 @@
       "song": "Brown Munde",
       "artist": "AP Dhillon & Gurinder Gill",
       "creatorHandle": "@raghavnevatia",
-      "tutorialCreator": "Sarth Kalra",
+      "tutorialCreator": "U.S The Dance Studio",
       "style": "Punjabi",
       "difficulty": "Beginner",
       "bpm": 105,
       "durationLabel": "1:21",
       "likesBase": 12000,
       "clipVideoId": "fGt1Bm0dyYE",
-      "tutorialVideoId": "yMbL6OFJN5U",
+      "tutorialVideoId": "EqMhU10hEzQ",
       "clipNote": "Minimal footwork, heavy attitude, crisp bounce on 2 and 4.",
       "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "winning-speech",
-      "title": "Winning Speech Bounce",
-      "song": "Winning Speech",
-      "artist": "Karan Aujla",
-      "creatorHandle": "@vishalbhargav",
-      "tutorialCreator": "Philipp Humm",
-      "style": "Punjabi",
-      "difficulty": "Beginner",
-      "bpm": 110,
-      "durationLabel": "0:36",
-      "likesBase": 12000,
-      "clipVideoId": "-f-KEyiAIMw",
-      "tutorialVideoId": "9HJ0AHfx7BE",
-      "clipNote": "Tight chest hits with clean step-touches.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "goat-diljit",
-      "title": "G.O.A.T. Bhangra Hit",
-      "song": "G.O.A.T.",
-      "artist": "Diljit Dosanjh",
-      "creatorHandle": "@manjindersinghphar",
-      "tutorialCreator": "DownTown Bhangra",
-      "style": "Punjabi",
-      "difficulty": "Intermediate",
-      "bpm": 122,
-      "durationLabel": "0:55",
-      "likesBase": 12000,
-      "clipVideoId": "5biwdMoyvBw",
-      "tutorialVideoId": "pS8CiIUBM10",
-      "clipNote": "Classic bhangra shoulder drop paired with crisp side hop.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "naina-diljit",
-      "title": "Naina Smooth Groove",
-      "song": "Naina",
-      "artist": "Diljit Dosanjh & Badshah",
-      "creatorHandle": "@roydanceacademy",
-      "tutorialCreator": "Tips Official",
-      "style": "Punjabi",
-      "difficulty": "Beginner",
-      "bpm": 112,
-      "durationLabel": "1:09",
-      "likesBase": 12000,
-      "clipVideoId": "OdG36w1ieGI",
-      "tutorialVideoId": "3u6lLWGjFLY",
-      "clipNote": "Soft hip shift and effortless jacket-shoulder pop.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "butter-bts",
-      "title": "Butter Smooth Slide",
-      "song": "Butter",
-      "artist": "BTS",
-      "creatorHandle": "@margauxpiamonte",
-      "tutorialCreator": "Jesica Jesina",
-      "style": "K-Pop",
-      "difficulty": "Intermediate",
-      "bpm": 110,
-      "durationLabel": "0:30",
-      "likesBase": 12000,
-      "clipVideoId": "7nUBPAcxiwo",
-      "tutorialVideoId": "xqYJ4hJK2Ig",
-      "clipNote": "Clean wrist kiss and buttery side-glide across the chorus.",
-      "isGem": false,
       "counts": [
         {
           "count": "1 - 2",
@@ -1404,20 +1194,55 @@
       ]
     },
     {
-      "id": "pink-venom",
-      "title": "Pink Venom Snap",
-      "song": "Pink Venom",
-      "artist": "BLACKPINK",
-      "creatorHandle": "@blackpink",
-      "tutorialCreator": "BLACKPINK",
+      "id": "naina-diljit",
+      "title": "Naina Smooth Groove",
+      "song": "Naina",
+      "artist": "Diljit Dosanjh & Badshah",
+      "creatorHandle": "@roydanceacademy",
+      "tutorialCreator": "MissMalini",
+      "style": "Punjabi",
+      "difficulty": "Beginner",
+      "bpm": 112,
+      "durationLabel": "1:09",
+      "likesBase": 12000,
+      "clipVideoId": "OdG36w1ieGI",
+      "tutorialVideoId": "juIkw0iVqX4",
+      "clipNote": "Soft hip shift and effortless jacket-shoulder pop.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Mark the footwork only first; keep arms loose at your sides."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Layer the signature hand/shoulder accent right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
+      "id": "butter-bts",
+      "title": "Butter Smooth Slide",
+      "song": "Butter",
+      "artist": "BTS",
+      "creatorHandle": "@margauxpiamonte",
+      "tutorialCreator": "ASquare Crew",
       "style": "K-Pop",
       "difficulty": "Intermediate",
-      "bpm": 118,
-      "durationLabel": "0:24",
-      "likesBase": 950000,
-      "clipVideoId": "UTCC8k6KwnQ",
-      "tutorialVideoId": "RFMi3v0TXP8",
-      "clipNote": "Crisp finger flick and alternating knee-drop grooves.",
+      "bpm": 110,
+      "durationLabel": "0:30",
+      "likesBase": 12000,
+      "clipVideoId": "7nUBPAcxiwo",
+      "tutorialVideoId": "B8_bCHI91eI",
+      "clipNote": "Clean wrist kiss and buttery side-glide across the chorus.",
       "isGem": false,
       "counts": [
         {
@@ -1444,14 +1269,14 @@
       "song": "Super Shy",
       "artist": "NewJeans",
       "creatorHandle": "@nonikirma",
-      "tutorialCreator": "BLACK CAT",
+      "tutorialCreator": "LEIA",
       "style": "K-Pop",
       "difficulty": "Sharp",
       "bpm": 150,
       "durationLabel": "0:28",
       "likesBase": 12000,
       "clipVideoId": "dmnES4YqO9M",
-      "tutorialVideoId": "KPQUJq6ZvUw",
+      "tutorialVideoId": "6A01kbd9v_0",
       "clipNote": "Fast light arm extensions; keep your wrists snappy.",
       "isGem": false,
       "counts": [
@@ -1479,14 +1304,14 @@
       "song": "Hype Boy",
       "artist": "NewJeans",
       "creatorHandle": "@jiri",
-      "tutorialCreator": "BLACK CAT",
+      "tutorialCreator": "Dance With E - Grade",
       "style": "K-Pop",
       "difficulty": "Beginner",
       "bpm": 100,
       "durationLabel": "0:49",
       "likesBase": 12000,
       "clipVideoId": "xr-VG31zjpQ",
-      "tutorialVideoId": "cVzMQzc4Qek",
+      "tutorialVideoId": "9LVxuMBRh4I",
       "clipNote": "Easy bouncy chorus groove built on clean side steps.",
       "isGem": true,
       "counts": [
@@ -1509,20 +1334,20 @@
       ]
     },
     {
-      "id": "magnetic-illit",
-      "title": "Magnetic Finger Wave",
-      "song": "Magnetic",
-      "artist": "ILLIT",
-      "creatorHandle": "@mirroreddanceclips",
-      "tutorialCreator": "BLACK CAT",
-      "style": "K-Pop",
+      "id": "calm-down",
+      "title": "Calm Down Roll",
+      "song": "Calm Down",
+      "artist": "Rema & Selena Gomez",
+      "creatorHandle": "@skoolofhiphop",
+      "tutorialCreator": "Lord Hec",
+      "style": "Afrobeats",
       "difficulty": "Beginner",
-      "bpm": 131,
-      "durationLabel": "0:35",
-      "likesBase": 12000,
-      "clipVideoId": "2w7HMICaZQ4",
-      "tutorialVideoId": "p2ls_1m-JTY",
-      "clipNote": "Iconic pulsing finger snap right on the synth hook.",
+      "bpm": 107,
+      "durationLabel": "1:00",
+      "likesBase": 263170,
+      "clipVideoId": "zN8Vo_2xO-Q",
+      "tutorialVideoId": "U6oiHC8iPZ4",
+      "clipNote": "Loose hip roll and relaxed bounce; never force the knees.",
       "isGem": false,
       "counts": [
         {
@@ -1549,50 +1374,15 @@
       "song": "Standing Next To You",
       "artist": "Jungkook",
       "creatorHandle": "@chanieme",
-      "tutorialCreator": "BLACK CAT",
+      "tutorialCreator": "Ajay Poptron Tutorial",
       "style": "K-Pop",
       "difficulty": "Sharp",
       "bpm": 106,
       "durationLabel": "1:18",
       "likesBase": 15744,
       "clipVideoId": "pUVL1zRdVHg",
-      "tutorialVideoId": "gf1y3E8vJvQ",
+      "tutorialVideoId": "kKRm7XI59NQ",
       "clipNote": "Sharp MJ-style foot taps with tight upper-body isolations.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "calm-down",
-      "title": "Calm Down Roll",
-      "song": "Calm Down",
-      "artist": "Rema & Selena Gomez",
-      "creatorHandle": "@skoolofhiphop",
-      "tutorialCreator": "Zumba ZIN Nádia Pires",
-      "style": "Afrobeats",
-      "difficulty": "Beginner",
-      "bpm": 107,
-      "durationLabel": "1:00",
-      "likesBase": 263170,
-      "clipVideoId": "zN8Vo_2xO-Q",
-      "tutorialVideoId": "B2RH1hpMAJ4",
-      "clipNote": "Loose hip roll and relaxed bounce; never force the knees.",
       "isGem": false,
       "counts": [
         {
@@ -1619,14 +1409,14 @@
       "song": "See Tinh",
       "artist": "Hoang Thuy Linh",
       "creatorHandle": "@tiktokumustsee",
-      "tutorialCreator": "Van",
+      "tutorialCreator": "DANCE MARINE",
       "style": "Pop",
       "difficulty": "Beginner",
       "bpm": 122,
       "durationLabel": "1:15",
       "likesBase": 98506,
       "clipVideoId": "Aaoz4d7UAjw",
-      "tutorialVideoId": "PCofX315bbg",
+      "tutorialVideoId": "1rt6njd98M8",
       "clipNote": "Light bouncy shoulder tap with crisp hip sway.",
       "isGem": false,
       "counts": [
@@ -1654,120 +1444,15 @@
       "song": "Levitating",
       "artist": "Dua Lipa",
       "creatorHandle": "@paulasofia",
-      "tutorialCreator": "마일리 파피니스 MYLEE POPINESS",
+      "tutorialCreator": "Dance Tutorial K-series",
       "style": "Pop",
       "difficulty": "Beginner",
       "bpm": 103,
       "durationLabel": "1:00",
       "likesBase": 17447,
       "clipVideoId": "ymMgYfIoqbk",
-      "tutorialVideoId": "pdsGv5B9OSQ",
+      "tutorialVideoId": "1rLSsJHZ7Ow",
       "clipNote": "Classic side-to-side groove with easy disco wrist flicks.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "say-so",
-      "title": "Say So TikTok Hook",
-      "song": "Say So",
-      "artist": "Doja Cat",
-      "creatorHandle": "@dancecreator",
-      "tutorialCreator": "1MILLION Dance Studio",
-      "style": "Pop",
-      "difficulty": "Beginner",
-      "bpm": 111,
-      "durationLabel": "1:00",
-      "likesBase": 91904,
-      "clipVideoId": "k3Td5V43-Jc",
-      "tutorialVideoId": "5Eiqnt-Kxqk",
-      "clipNote": "The timeless viral chorus: punch, hip roll, snap, repeat.",
-      "isGem": true,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "espresso",
-      "title": "Espresso Hook Groove",
-      "song": "Espresso",
-      "artist": "Sabrina Carpenter",
-      "creatorHandle": "@vivadancestudio",
-      "tutorialCreator": "Matt Steffanina",
-      "style": "Pop",
-      "difficulty": "Beginner",
-      "bpm": 104,
-      "durationLabel": "0:44",
-      "likesBase": 12000,
-      "clipVideoId": "PKTcQpTtcr0",
-      "tutorialVideoId": "ceGVuUKiZvE",
-      "clipNote": "Breezy disco-pop arm sweep right on the chorus.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "cupid",
-      "title": "Cupid Arrow Step",
-      "song": "Cupid",
-      "artist": "FIFTY FIFTY",
-      "creatorHandle": "@chaerin",
-      "tutorialCreator": "BLACK CAT",
-      "style": "Pop",
-      "difficulty": "Beginner",
-      "bpm": 120,
-      "durationLabel": "1:00",
-      "likesBase": 38770,
-      "clipVideoId": "2e_7XBmpw14",
-      "tutorialVideoId": "jNcEkum7qUY",
-      "clipNote": "Light bounce with cute bow-and-arrow hand framing.",
       "isGem": true,
       "counts": [
         {
@@ -1824,20 +1509,20 @@
       ]
     },
     {
-      "id": "savage",
-      "title": "Savage Chorus Hit",
-      "song": "Savage",
-      "artist": "Megan Thee Stallion",
-      "creatorHandle": "@anishathai",
-      "tutorialCreator": "imlisarhee",
-      "style": "Hip-Hop",
-      "difficulty": "Intermediate",
-      "bpm": 169,
-      "durationLabel": "0:15",
+      "id": "espresso",
+      "title": "Espresso Hook Groove",
+      "song": "Espresso",
+      "artist": "Sabrina Carpenter",
+      "creatorHandle": "@vivadancestudio",
+      "tutorialCreator": "Ana Bensig",
+      "style": "Pop",
+      "difficulty": "Beginner",
+      "bpm": 104,
+      "durationLabel": "0:44",
       "likesBase": 12000,
-      "clipVideoId": "Ue06eEcVm70",
-      "tutorialVideoId": "elUgRJU9sD4",
-      "clipNote": "Crisp isolated chest/arm hits sell the chorus.",
+      "clipVideoId": "PKTcQpTtcr0",
+      "tutorialVideoId": "Hap8TJ686z8",
+      "clipNote": "Breezy disco-pop arm sweep right on the chorus.",
       "isGem": false,
       "counts": [
         {
@@ -1894,20 +1579,20 @@
       ]
     },
     {
-      "id": "shuffle-running-man",
-      "title": "Running Man Shuffle",
-      "song": "Classic Shuffle",
-      "artist": "Melbourne Shuffle",
-      "creatorHandle": "@tuzelityshuffle",
-      "tutorialCreator": "tuzelity SHUFFLE",
-      "style": "Hip-Hop",
+      "id": "cupid",
+      "title": "Cupid Arrow Step",
+      "song": "Cupid",
+      "artist": "FIFTY FIFTY",
+      "creatorHandle": "@chaerin",
+      "tutorialCreator": "Rhia Official",
+      "style": "Pop",
       "difficulty": "Beginner",
-      "bpm": 128,
-      "durationLabel": "0:12",
-      "likesBase": 573768,
-      "clipVideoId": "IYm-n-vwhnw",
-      "tutorialVideoId": "RFOpdD5zuKs",
-      "clipNote": "Land both feet flat every half-beat so it slides smoothly.",
+      "bpm": 120,
+      "durationLabel": "1:00",
+      "likesBase": 38770,
+      "clipVideoId": "2e_7XBmpw14",
+      "tutorialVideoId": "sN8U8fMR3aE",
+      "clipNote": "Light bounce with cute bow-and-arrow hand framing.",
       "isGem": true,
       "counts": [
         {
@@ -1999,55 +1684,20 @@
       ]
     },
     {
-      "id": "unavailable-davido",
-      "title": "Unavailable Groove",
-      "song": "Unavailable",
-      "artist": "Davido ft. Musa Keys",
-      "creatorHandle": "@itsscharly",
-      "tutorialCreator": "DavidoVEVO",
-      "style": "Afrobeats",
+      "id": "shuffle-running-man",
+      "title": "Running Man Shuffle",
+      "song": "Classic Shuffle",
+      "artist": "Melbourne Shuffle",
+      "creatorHandle": "@tuzelityshuffle",
+      "tutorialCreator": "Vicky Patel Dance",
+      "style": "Hip-Hop",
       "difficulty": "Beginner",
-      "bpm": 112,
-      "durationLabel": "1:07",
-      "likesBase": 12000,
-      "clipVideoId": "hmPzPO6aYho",
-      "tutorialVideoId": "OSBan_sH_b8",
-      "clipNote": "Classic Afro chest bounce paired with crisp hand X-cross.",
-      "isGem": false,
-      "counts": [
-        {
-          "count": "1 - 2",
-          "cue": "Watch the tutorial once at 0.75x to catch the starting weight shift."
-        },
-        {
-          "count": "3 - 4",
-          "cue": "Mark the footwork only first; keep arms loose at your sides."
-        },
-        {
-          "count": "5 - 6",
-          "cue": "Layer the signature hand/shoulder accent right on the snare."
-        },
-        {
-          "count": "7 - 8",
-          "cue": "Mirror the tutorial panel and loop the full 8-count twice."
-        }
-      ]
-    },
-    {
-      "id": "kilimanjaro-afro",
-      "title": "Amapiano Bounce",
-      "song": "Amapiano Groove",
-      "artist": "South African Afro",
-      "creatorHandle": "@normalken",
-      "tutorialCreator": "Lord Hec",
-      "style": "Afrobeats",
-      "difficulty": "Beginner",
-      "bpm": 113,
-      "durationLabel": "2:23",
-      "likesBase": 45897,
-      "clipVideoId": "dHvjOEy-vCY",
-      "tutorialVideoId": "AQJY7H9YzEM",
-      "clipNote": "Relax your upper body and let the rhythmic knee pulse drive it.",
+      "bpm": 128,
+      "durationLabel": "0:12",
+      "likesBase": 573768,
+      "clipVideoId": "IYm-n-vwhnw",
+      "tutorialVideoId": "rspmvV0xRJo",
+      "clipNote": "Land both feet flat every half-beat so it slides smoothly.",
       "isGem": true,
       "counts": [
         {
