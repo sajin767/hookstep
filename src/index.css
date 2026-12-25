@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --bg-studio: #09090B;
+  --bg-canvas: #0B0B0E;
+  --bg-surface: #111114;
+  --bg-elevated: #18181B;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(255, 255, 255, 0.10);
+  --glass-bg: rgba(17, 17, 20, 0.58);
+  --glass-bg-strong: rgba(17, 17, 20, 0.78);
+  --glass-refract: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+
+  --accent: #E11D48;
+  --accent-pressed: #C92A4C;
+  --accent-soft: rgba(225, 29, 72, 0.14);
+  --accent-border: rgba(225, 29, 72, 0.34);
+
+  --scrim-top: linear-gradient(180deg, rgba(9, 9, 11, 0.68) 0%, rgba(9, 9, 11, 0.22) 55%, rgba(9, 9, 11, 0) 100%);
+  --scrim-bottom: linear-gradient(0deg, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.56) 44%, rgba(9, 9, 11, 0) 100%);
+  --shadow-device: 0 32px 80px -20px rgba(9, 9, 11, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-pill: 0 8px 24px -6px rgba(9, 9, 11, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-studio);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-pill);
+}
+
+.liquid-glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-pill);
+}
+
+.device-frame {
+  box-shadow: var(--shadow-device);
+}
+
+/* Hide scrollbars cleanly while keeping smooth snap scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle fixed film grain overlay (never inside scroll containers) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022;
+}
+
+/* Hardware-accelerated skeleton shimmer */
+@keyframes shimmerSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-elevated);
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerSlide 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spin {
+  animation: vinylSpin 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after,
+  .vinyl-spin {
+    animation: none;
+  }
+}
