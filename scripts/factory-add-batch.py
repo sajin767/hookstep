@@ -125,17 +125,34 @@ def slugify(text: str) -> str:
 def verify_video(vid: str) -> dict | None:
     try:
         oe_url = f"https://www.youtube.com/oembed?url={urllib.parse.quote(f'https://www.youtube.com/watch?v={vid}', safe='')}&format=json"
-        oe = json.loads(urllib.request.urlopen(oe_url, timeout=6).read().decode("utf-8"))
+        with urllib.request.urlopen(oe_url, timeout=6) as oe_resp:
+            if oe_resp.status != 200:
+                return None
+            oe = json.loads(oe_resp.read().decode("utf-8"))
         title = oe.get("title", "")
         author = oe.get("author_name", "")
         if not title:
             return None
         req = urllib.request.Request(
-            f"https://www.youtube.com/watch?v={vid}",
-            headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "Accept-Language": "en-US,en;q=0.9"},
+            f"https://www.youtube.com/embed/{vid}",
+            headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                "Referer": "https://localhost/",
+                "Accept-Language": "en-US,en;q=0.9",
+            },
         )
-        html = urllib.request.urlopen(req, timeout=8).read().decode("utf-8", "ignore")
-        if '"playableInEmbed":true' not in html or '"status":"OK"' not in html:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            if resp.status != 200:
+                return None
+            html = resp.read().decode("utf-8", "ignore")
+        marker = '"embedded_player_response":"'
+        idx = html.find(marker)
+        if idx == -1:
+            return None
+        raw, _ = json.JSONDecoder().raw_decode(html[idx + len(marker) - 1:])
+        epr = json.loads(raw)
+        ps = epr.get("previewPlayabilityStatus") or {}
+        if ps.get("status") != "OK" or ps.get("playableInEmbed") is not True:
             return None
         return {"id": vid, "title": title, "author": author}
     except Exception:

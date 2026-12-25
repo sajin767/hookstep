@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-25T20:10:30.728687Z",
-  "count": 49,
+  "updatedAt": "2026-12-25T20:13:55.390730Z",
+  "count": 55,
   "items": [
     {
       "id": "kala-chashma",
@@ -1715,6 +1715,216 @@
         {
           "count": "7 - 8",
           "cue": "Mirror the tutorial panel and loop the full 8-count twice."
+        }
+      ]
+    },
+    {
+      "id": "pushpa-pushpa-south-indian",
+      "title": "Pushpa Pushpa Hook Step",
+      "song": "Pushpa Pushpa",
+      "artist": "Pushpa 2",
+      "creatorHandle": "@mgsdancestudio",
+      "tutorialCreator": "ASquare Crew",
+      "style": "South Indian",
+      "difficulty": "Sharp",
+      "bpm": 124,
+      "durationLabel": "1:32",
+      "likesBase": 12000,
+      "clipVideoId": "1JJHDiJRoAI",
+      "tutorialVideoId": "Zm2zFq29Yv8",
+      "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "laung-laachi-punjabi",
+      "title": "Laung Laachi Hook Step",
+      "song": "Laung Laachi",
+      "artist": "Mannat Noor",
+      "creatorHandle": "@jddancevlogs",
+      "tutorialCreator": "Hema Lovi",
+      "style": "Punjabi",
+      "difficulty": "Beginner",
+      "bpm": 118,
+      "durationLabel": "1:32",
+      "likesBase": 12000,
+      "clipVideoId": "JGd9gNDZUtE",
+      "tutorialVideoId": "-5p-AK08YLY",
+      "clipNote": "Verified Punjabi hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "paint-the-town-red-pop",
+      "title": "Paint The Town Red Hook Step",
+      "song": "Paint The Town Red",
+      "artist": "Doja Cat",
+      "creatorHandle": "@angel",
+      "tutorialCreator": "Abraar Bawazeer",
+      "style": "Pop",
+      "difficulty": "Beginner",
+      "bpm": 100,
+      "durationLabel": "1:01",
+      "likesBase": 12000,
+      "clipVideoId": "65SdAVHVU1Y",
+      "tutorialVideoId": "2504wTMPCt0",
+      "clipNote": "Verified Pop hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "aayi-nai-bollywood",
+      "title": "Aayi Nai Hook Step",
+      "song": "Aayi Nai",
+      "artist": "Stree 2",
+      "creatorHandle": "@dancemarine",
+      "tutorialCreator": "AJ DanceFit ",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 122,
+      "durationLabel": "1:01",
+      "likesBase": 24842,
+      "clipVideoId": "DkSGfnYASok",
+      "tutorialVideoId": "6DrRTsaP-KU",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "kalaavathi-south-indian",
+      "title": "Kalaavathi Hook Step",
+      "song": "Kalaavathi",
+      "artist": "Sarkaru Vaari Paata",
+      "creatorHandle": "@dncrdanceacademy",
+      "tutorialCreator": "Vinay Sankhe",
+      "style": "South Indian",
+      "difficulty": "Beginner",
+      "bpm": 118,
+      "durationLabel": "1:07",
+      "likesBase": 12000,
+      "clipVideoId": "NUIWhL5mNIE",
+      "tutorialVideoId": "Cj-R2tzfVqE",
+      "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "sauda-khara-khara-bollywood",
+      "title": "Sauda Khara Khara Hook Step",
+      "song": "Sauda Khara Khara",
+      "artist": "Good Newwz",
+      "creatorHandle": "@nrityanationoffici",
+      "tutorialCreator": "Dance with nikhil",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 130,
+      "durationLabel": "1:29",
+      "likesBase": 12000,
+      "clipVideoId": "1zttD6Dnf_M",
+      "tutorialVideoId": "0I8vwgrt91M",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
         }
       ]
     }
