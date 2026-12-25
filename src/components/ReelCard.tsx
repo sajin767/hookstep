@@ -44,6 +44,8 @@ interface ReelCardProps {
   onToggleLearned: () => void
   onToggleMute: () => void
   onShare: () => void
+  onSkipNext?: () => void
+  onHideBroken?: () => void
   onDeleteCustom?: () => void
 }
 
@@ -68,6 +70,8 @@ export function ReelCard({
   onToggleLearned,
   onToggleMute,
   onShare,
+  onSkipNext,
+  onHideBroken,
   onDeleteCustom,
 }: ReelCardProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -76,6 +80,8 @@ export function ReelCard({
 
   const [isPaused, setIsPaused] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
+  const [playProgress, setPlayProgress] = useState(0)
+  const [clipPlayerState, setClipPlayerState] = useState<number>(-1)
   const [heartBursts, setHeartBursts] = useState<{ id: number; x: number; y: number }[]>([])
   const [hasMountedTutorial, setHasMountedTutorial] = useState(false)
   const lastTapRef = useRef<{ time: number; x: number; y: number }>({ time: 0, x: 0, y: 0 })
@@ -127,10 +133,12 @@ export function ReelCard({
     return () => controls.stop()
   }, [activePanel, progress, isActive, isPaused])
 
-  // Reset pause when moving away
+  // Reset pause & progress when moving away
   useEffect(() => {
     if (!isActive) {
       setIsPaused(false)
+      setPlayProgress(0)
+      setClipPlayerState(-1)
       sendYouTubeCommand(clipIframeRef.current, 'pauseVideo')
       sendYouTubeCommand(tutIframeRef.current, 'pauseVideo')
     } else if (activePanel === 'clip' && !isPaused) {
@@ -334,6 +342,8 @@ export function ReelCard({
           isDragging={isDragging}
           onBackToClip={() => settleProgress(0)}
           onToggleLearned={onToggleLearned}
+          onSkipNext={onSkipNext}
+          onHideBroken={onHideBroken}
           onGutterPointerDown={handlePointerDown}
           onGutterPointerMove={handlePointerMove}
           onGutterPointerUp={handlePointerUp}
@@ -357,6 +367,14 @@ export function ReelCard({
           controls={false}
           isDragging={isDragging}
           label="Hook Step Clip"
+          onProgress={(ratio) => {
+            if (isActive && activePanel === 'clip') setPlayProgress(ratio)
+          }}
+          onPlayerState={(st) => {
+            setClipPlayerState(st)
+          }}
+          onSkipNext={onSkipNext}
+          onHideBroken={onHideBroken}
         />
 
         {/* L4: Gradient scrims for razor-sharp typography legibility */}
@@ -572,6 +590,11 @@ export function ReelCard({
             <span className="liquid-glass rounded-full px-2 py-0.5 text-[10px] font-medium text-zinc-300">
               {item.difficulty}
             </span>
+            {item.isGem && (
+              <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+                Gem
+              </span>
+            )}
             <BeatPulse bpm={item.bpm} active={isActive && !isPaused && !isTutorialOpen} />
           </div>
 
@@ -635,11 +658,32 @@ export function ReelCard({
           </div>
         )}
 
-        {/* Razor-thin bottom progress accent hairline */}
+        {/* Sound / Tap-to-start chip if clip is muted and active */}
+        {isActive && isMuted && !isTutorialOpen && clipPlayerState === 1 && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation()
+              onToggleMute()
+            }}
+            className="liquid-glass-strong absolute left-3.5 top-[max(3.5rem,calc(env(safe-area-inset-top)+3rem))] z-40 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold text-zinc-100 transition-transform active:scale-[0.95]"
+          >
+            <SpeakerSlash size={13} weight="fill" className="text-[#E11D48]" />
+            <span>Tap for sound</span>
+          </button>
+        )}
+
+        {/* Razor-thin bottom progress accent hairline (real YouTube playback time) */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-[2px] bg-white/10">
           <div
-            className="h-full bg-[#E11D48] transition-all duration-300"
-            style={{ width: isTutorialOpen ? '100%' : isActive ? '38%' : '0%' }}
+            className="h-full bg-[#E11D48] transition-[width] duration-200 ease-linear"
+            style={{
+              width: isTutorialOpen
+                ? '100%'
+                : isActive
+                  ? `${Math.max(2, Math.round(playProgress * 100))}%`
+                  : '0%',
+            }}
           />
         </div>
       </motion.div>

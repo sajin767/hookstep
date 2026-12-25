@@ -23,6 +23,8 @@ interface TutorialPanelProps {
   isDragging: boolean
   onBackToClip: () => void
   onToggleLearned: () => void
+  onSkipNext?: () => void
+  onHideBroken?: () => void
   onGutterPointerDown: (e: React.PointerEvent) => void
   onGutterPointerMove: (e: React.PointerEvent) => void
   onGutterPointerUp: (e: React.PointerEvent) => void
@@ -40,6 +42,8 @@ export const TutorialPanel = forwardRef<HTMLIFrameElement, TutorialPanelProps>(
       isDragging,
       onBackToClip,
       onToggleLearned,
+      onSkipNext,
+      onHideBroken,
       onGutterPointerDown,
       onGutterPointerMove,
       onGutterPointerUp,
@@ -99,6 +103,8 @@ export const TutorialPanel = forwardRef<HTMLIFrameElement, TutorialPanelProps>(
             mirrored={mirrored}
             isDragging={isDragging}
             label="Step-by-Step Tutorial"
+            onSkipNext={onSkipNext}
+            onHideBroken={onHideBroken}
           />
 
           {/* Right-edge transparent drag gutter: lets user swipe LEFT back to clip while center player stays 100% clickable */}

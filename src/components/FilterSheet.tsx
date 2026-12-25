@@ -7,8 +7,12 @@ interface FilterSheetProps {
   styleFilter: string
   difficultyFilter: string
   matchCount: number
+  watchedCount: number
+  hiddenBrokenCount: number
   onStyleChange: (style: string) => void
   onDifficultyChange: (diff: string) => void
+  onRestoreHidden: () => void
+  onResetWatched: () => void
   onReset: () => void
   onClose: () => void
 }
@@ -18,8 +22,12 @@ export function FilterSheet({
   styleFilter,
   difficultyFilter,
   matchCount,
+  watchedCount,
+  hiddenBrokenCount,
   onStyleChange,
   onDifficultyChange,
+  onRestoreHidden,
+  onResetWatched,
   onReset,
   onClose,
 }: FilterSheetProps) {
@@ -106,6 +114,29 @@ export function FilterSheet({
                 })}
               </div>
             </div>
+
+            {(watchedCount > 0 || hiddenBrokenCount > 0) && (
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/[0.08] pt-3">
+                {watchedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={onResetWatched}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-zinc-300 hover:text-white"
+                  >
+                    Reset watched ({watchedCount})
+                  </button>
+                )}
+                {hiddenBrokenCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={onRestoreHidden}
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-zinc-300 hover:text-white"
+                  >
+                    Restore hidden ({hiddenBrokenCount})
+                  </button>
+                )}
+              </div>
+            )}
 
             <div className="mt-5 flex items-center gap-2.5">
               <button

@@ -62,7 +62,7 @@ export function getYouTubeThumbUrl(videoId: string): string {
 
 export function sendYouTubeCommand(
   iframe: HTMLIFrameElement | null,
-  func: 'playVideo' | 'pauseVideo' | 'mute' | 'unMute',
+  func: 'playVideo' | 'pauseVideo' | 'mute' | 'unMute' | 'addEventListener',
   args: unknown[] = []
 ): void {
   if (!iframe?.contentWindow) return
@@ -73,6 +73,44 @@ export function sendYouTubeCommand(
     )
   } catch {
     // Ignore cross-origin command errors gracefully
+  }
+}
+
+export function sendYouTubeListening(iframe: HTMLIFrameElement | null, id: string): void {
+  if (!iframe?.contentWindow) return
+  try {
+    iframe.contentWindow.postMessage(
+      JSON.stringify({ event: 'listening', id, channel: 'widget' }),
+      '*'
+    )
+    iframe.contentWindow.postMessage(
+      JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onError'], id }),
+      '*'
+    )
+    iframe.contentWindow.postMessage(
+      JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id }),
+      '*'
+    )
+  } catch {
+    // Ignore cross-origin errors gracefully
+  }
+}
+
+export function describeYouTubeError(code: number): string {
+  switch (code) {
+    case 2:
+      return 'Invalid video link.'
+    case 5:
+      return 'WebView player error on this video.'
+    case 100:
+      return 'This video was removed or made private.'
+    case 101:
+    case 150:
+    case 152:
+    case 153:
+      return 'Uploader blocked in-app playback for this song.'
+    default:
+      return 'This clip could not play inside the app.'
   }
 }
 

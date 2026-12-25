@@ -5,9 +5,10 @@ import type { HookStepItem, SlidePanel } from '../types'
 interface DesktopLeftRailProps {
   totalSteps: number
   learnedCount: number
+  unseenCount: number
 }
 
-export function DesktopLeftRail({ totalSteps, learnedCount }: DesktopLeftRailProps) {
+export function DesktopLeftRail({ totalSteps, learnedCount, unseenCount }: DesktopLeftRailProps) {
   return (
     <aside className="hidden md:flex h-full flex-col justify-between py-6 text-right select-none">
       <div>
@@ -20,10 +21,15 @@ export function DesktopLeftRail({ totalSteps, learnedCount }: DesktopLeftRailPro
         <p className="mt-1.5 text-[12px] text-zinc-400">
           Hook steps only. Slide right to learn.
         </p>
-        <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono-num text-[11px] text-zinc-300">
-          <CheckCircle size={13} weight="fill" className="text-[#E11D48]" />
-          <span>
-            {learnedCount} / {totalSteps} learned
+        <div className="mt-4 flex flex-col items-end gap-2">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono-num text-[11px] text-zinc-300">
+            <CheckCircle size={13} weight="fill" className="text-[#E11D48]" />
+            <span>
+              {learnedCount} / {totalSteps} learned
+            </span>
+          </div>
+          <span className="font-mono-num text-[10.5px] text-zinc-500">
+            {unseenCount} unseen in catalog
           </span>
         </div>
       </div>
@@ -56,6 +62,12 @@ export function DesktopLeftRail({ totalSteps, learnedCount }: DesktopLeftRailPro
           <span>Play / pause</span>
           <kbd className="font-mono-num rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-zinc-200">
             Space
+          </kbd>
+        </div>
+        <div className="flex items-center justify-end gap-2">
+          <span>Refresh / shuffle</span>
+          <kbd className="font-mono-num rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-zinc-200">
+            R
           </kbd>
         </div>
         <div className="flex items-center justify-end gap-2">

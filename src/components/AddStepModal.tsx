@@ -186,6 +186,8 @@ export function AddStepModal({ open, onClose, onAdd }: AddStepModalProps) {
                     className="rounded-xl border border-white/10 bg-[#18181B] px-2 py-2 text-xs text-zinc-100 outline-none focus:border-[#E11D48]/60"
                   >
                     <option value="Bollywood">Bollywood</option>
+                    <option value="South Indian">South Indian</option>
+                    <option value="Punjabi">Punjabi</option>
                     <option value="K-Pop">K-Pop</option>
                     <option value="Hip-Hop">Hip-Hop</option>
                     <option value="Pop">Pop</option>

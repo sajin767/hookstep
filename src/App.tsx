@@ -1,13 +1,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
-import { BookmarkSimple, FunnelX } from '@phosphor-icons/react'
-import { INITIAL_HOOK_STEPS } from './data/hookSteps'
+import {
+  ArrowsClockwise,
+  BookmarkSimple,
+  FunnelX,
+  Shuffle,
+  Sparkle,
+} from '@phosphor-icons/react'
+import { BUNDLED_HOOK_STEPS } from './data/hookSteps'
 import { useHookstepStore } from './hooks/useHookstepStore'
+import {
+  buildSmartFeedOrder,
+  fetchRemoteCatalog,
+  mergeCatalogs,
+} from './services/catalog'
 import type { FeedTab, HookStepItem, SlidePanel } from './types'
 import { AddStepModal } from './components/AddStepModal'
 import { DesktopLeftRail, DesktopRightRail } from './components/DesktopRails'
 import { FilterSheet } from './components/FilterSheet'
 import { ReelCard } from './components/ReelCard'
+import { SearchSheet } from './components/SearchSheet'
 import { TopBar } from './components/TopBar'
 
 export default function App() {
@@ -17,17 +29,27 @@ export default function App() {
     setLiked,
     toggleSave,
     toggleLearned,
+    markWatched,
+    markBroken,
+    clearBroken,
+    clearWatched,
+    setRemoteCatalog,
     toggleMute,
     markPeekSeen,
     addCustomStep,
     removeCustomStep,
   } = useHookstepStore()
 
-  const [tab, setTab] = useState<FeedTab>('for-you')
+  const [tab, setTab] = useState<FeedTab>('fresh')
   const [styleFilter, setStyleFilter] = useState<string>('All')
   const [difficultyFilter, setDifficultyFilter] = useState<string>('All')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
   const [filterOpen, setFilterOpen] = useState(false)
   const [addOpen, setAddOpen] = useState(false)
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  // Fresh random seed every launch so feed is never stuck in the same order!
+  const [shuffleSeed, setShuffleSeed] = useState<number>(() => Date.now())
   const [activeIndex, setActiveIndex] = useState(0)
   const [panelById, setPanelById] = useState<Record<string, SlidePanel>>({})
   const [toast, setToast] = useState<string | null>(null)
@@ -38,22 +60,90 @@ export default function App() {
   const showToast = useCallback((msg: string) => {
     setToast(msg)
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current)
-    toastTimerRef.current = window.setTimeout(() => setToast(null), 2000)
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 2200)
   }, [])
 
+  // Merge custom user steps + cached remote catalog + bundled catalog
   const allSteps = useMemo<HookStepItem[]>(
-    () => [...state.customSteps, ...INITIAL_HOOK_STEPS],
-    [state.customSteps]
+    () => mergeCatalogs(state.customSteps, state.remoteCatalog, BUNDLED_HOOK_STEPS),
+    [state.customSteps, state.remoteCatalog]
+  )
+
+  // Smart unseen-first shuffle (recomputes only when catalog or seed changes!)
+  const orderedSteps = useMemo(
+    () => buildSmartFeedOrder(allSteps, state.watchedIds, shuffleSeed),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [allSteps, shuffleSeed]
   )
 
   const filteredSteps = useMemo(() => {
-    return allSteps.filter((step) => {
+    const q = searchQuery.trim().toLowerCase()
+    const brokenSet = new Set(state.brokenIds)
+    return orderedSteps.filter((step) => {
+      // Never hide user-saved or custom items on Saved tab
+      if (tab !== 'saved' && !step.isCustom && brokenSet.has(step.id)) return false
       if (tab === 'saved' && !state.savedIds.includes(step.id)) return false
+      if (tab === 'gems' && !step.isGem) return false
       if (styleFilter !== 'All' && step.style !== styleFilter) return false
       if (difficultyFilter !== 'All' && step.difficulty !== difficultyFilter) return false
+      if (q) {
+        const hay = `${step.title} ${step.song} ${step.artist} ${step.creatorHandle} ${step.tutorialCreator} ${step.style} ${step.difficulty}`.toLowerCase()
+        if (!hay.includes(q)) return false
+      }
       return true
     })
-  }, [allSteps, tab, state.savedIds, styleFilter, difficultyFilter])
+  }, [
+    orderedSteps,
+    tab,
+    state.savedIds,
+    state.brokenIds,
+    styleFilter,
+    difficultyFilter,
+    searchQuery,
+  ])
+
+  const unseenCount = useMemo(() => {
+    const watchedSet = new Set(state.watchedIds)
+    return allSteps.filter((s) => !watchedSet.has(s.id)).length
+  }, [allSteps, state.watchedIds])
+
+  // Background auto-refresh from GitHub raw JSON on launch (silent offline fallback)
+  useEffect(() => {
+    let active = true
+    ;(async () => {
+      const payload = await fetchRemoteCatalog()
+      if (!active || !payload) return
+      if (payload.updatedAt !== state.remoteUpdatedAt) {
+        const prevCount = allSteps.length
+        setRemoteCatalog(payload.items, payload.updatedAt)
+        if (payload.items.length > prevCount) {
+          showToast(`Updated feed: ${payload.items.length} hook steps`)
+        }
+      }
+    })()
+    return () => {
+      active = false
+    }
+    // run once on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const handleRefresh = useCallback(async () => {
+    setIsRefreshing(true)
+    const payload = await fetchRemoteCatalog()
+    if (payload) {
+      setRemoteCatalog(payload.items, payload.updatedAt)
+    }
+    setShuffleSeed(Date.now())
+    setActiveIndex(0)
+    if (feedRef.current) feedRef.current.scrollTo({ top: 0, behavior: 'smooth' })
+    setIsRefreshing(false)
+    showToast(
+      payload
+        ? `Fresh mix ready (${payload.items.length} steps)`
+        : 'Shuffled unseen steps first'
+    )
+  }, [setRemoteCatalog, showToast])
 
   // Keep activeIndex in bounds whenever list shrinks
   useEffect(() => {
@@ -74,12 +164,20 @@ export default function App() {
       setActiveIndex(idx)
       feedRef.current.scrollTo({ top: idx * feedRef.current.clientHeight, behavior: 'auto' })
     }
-    // run once on mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const activeItem = filteredSteps[activeIndex] ?? null
   const activePanel: SlidePanel = activeItem ? panelById[activeItem.id] ?? 'clip' : 'clip'
+
+  // Mark active step as watched after 2.5s so next Refresh pushes fresh steps up
+  useEffect(() => {
+    if (!activeItem) return
+    const timer = window.setTimeout(() => {
+      markWatched(activeItem.id)
+    }, 2500)
+    return () => window.clearTimeout(timer)
+  }, [activeItem, markWatched])
 
   const setActivePanel = useCallback(
     (panel: SlidePanel) => {
@@ -127,9 +225,10 @@ export default function App() {
       if (e.key === 'Escape') {
         setFilterOpen(false)
         setAddOpen(false)
+        setSearchOpen(false)
         return
       }
-      if (filterOpen || addOpen) return
+      if (filterOpen || addOpen || searchOpen) return
 
       if (e.key === 'ArrowDown' || e.key === 'j') {
         e.preventDefault()
@@ -143,6 +242,9 @@ export default function App() {
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault()
         setActivePanel('clip')
+      } else if (e.key.toLowerCase() === 'r') {
+        e.preventDefault()
+        void handleRefresh()
       } else if (e.key.toLowerCase() === 's' && activeItem) {
         toggleSave(activeItem.id)
         showToast(state.savedIds.includes(activeItem.id) ? 'Removed from Saved' : 'Saved hook step')
@@ -160,6 +262,8 @@ export default function App() {
     activeItem,
     addOpen,
     filterOpen,
+    searchOpen,
+    handleRefresh,
     scrollToIndex,
     setActivePanel,
     showToast,
@@ -172,10 +276,14 @@ export default function App() {
 
   const handleShare = useCallback(
     async (item: HookStepItem) => {
-      const url = `${window.location.origin}${window.location.pathname}#step=${item.id}`
+      const url = `https://github.com/sajin767/hookstep#step=${item.id}`
       try {
         if (navigator.share) {
-          await navigator.share({ title: `${item.title} — Hookstep`, url })
+          await navigator.share({
+            title: `${item.title} — Hookstep`,
+            text: `Learn the ${item.song} hook step`,
+            url,
+          })
           return
         }
       } catch {
@@ -196,11 +304,12 @@ export default function App() {
   const resetFilters = () => {
     setStyleFilter('All')
     setDifficultyFilter('All')
+    setSearchQuery('')
   }
 
   const handleAddStep = (item: HookStepItem) => {
     addCustomStep(item)
-    setTab('for-you')
+    setTab('fresh')
     resetFilters()
     showToast(`Added "${item.title}"`)
     window.setTimeout(() => scrollToIndex(0), 120)
@@ -213,7 +322,7 @@ export default function App() {
         {/* L9: Fixed 2% grain texture (never inside scroll container) */}
         <div className="film-grain pointer-events-none fixed inset-0 z-70" aria-hidden="true" />
 
-        {/* Subtle radial studio spotlight (neutral zinc, zero neon) */}
+        {/* Subtle radial studio spotlight */}
         <div
           className="pointer-events-none fixed inset-0 z-0 opacity-60"
           style={{
@@ -227,6 +336,7 @@ export default function App() {
           <DesktopLeftRail
             totalSteps={allSteps.length}
             learnedCount={state.learnedIds.length}
+            unseenCount={unseenCount}
           />
 
           {/* Center 9:16 stage */}
@@ -235,11 +345,15 @@ export default function App() {
               tab={tab}
               savedCount={state.savedIds.length}
               hasActiveFilter={hasActiveFilter}
+              isRefreshing={isRefreshing}
+              hasSearch={Boolean(searchQuery.trim())}
               onTabChange={(next) => {
                 setTab(next)
                 setActiveIndex(0)
                 if (feedRef.current) feedRef.current.scrollTo({ top: 0, behavior: 'auto' })
               }}
+              onRefresh={() => void handleRefresh()}
+              onOpenSearch={() => setSearchOpen(true)}
               onOpenFilter={() => setFilterOpen(true)}
               onOpenAdd={() => setAddOpen(true)}
             />
@@ -267,7 +381,7 @@ export default function App() {
                     isSaved={state.savedIds.includes(item.id)}
                     isLearned={state.learnedIds.includes(item.id)}
                     isMuted={state.isMuted}
-                    showPeekHint={idx === 0 && !state.seenPeek && tab === 'for-you'}
+                    showPeekHint={idx === 0 && !state.seenPeek && tab === 'fresh'}
                     onPeekDone={markPeekSeen}
                     onToggleLike={() => toggleLike(item.id)}
                     onDoubleTapLike={() => setLiked(item.id, true)}
@@ -289,6 +403,22 @@ export default function App() {
                     }}
                     onToggleMute={toggleMute}
                     onShare={() => handleShare(item)}
+                    onSkipNext={() => scrollToIndex(idx + 1)}
+                    onHideBroken={() => {
+                      markBroken(item.id)
+                      showToast('Hidden broken video')
+                      // Removing this card pulls the next card into `idx`; keep scroll aligned
+                      window.setTimeout(() => {
+                        if (feedRef.current) {
+                          const targetIdx = Math.min(idx, Math.max(0, filteredSteps.length - 2))
+                          feedRef.current.scrollTo({
+                            top: targetIdx * feedRef.current.clientHeight,
+                            behavior: 'auto',
+                          })
+                          setActiveIndex(targetIdx)
+                        }
+                      }, 40)
+                    }}
                     onDeleteCustom={
                       item.isCustom
                         ? () => {
@@ -299,34 +429,61 @@ export default function App() {
                     }
                   />
                 ))}
+
+                {/* End-of-feed HackerTube refresh card */}
+                <section className="flex h-full w-full shrink-0 snap-start snap-always flex-col items-center justify-center bg-[#0B0B0E] px-8 text-center">
+                  <div className="liquid-glass mb-4 flex h-14 w-14 items-center justify-center rounded-2xl text-[#E11D48]">
+                    <Shuffle size={28} weight="bold" />
+                  </div>
+                  <h2 className="font-display text-[22px] font-semibold tracking-tight text-zinc-100">
+                    End of this mix
+                  </h2>
+                  <p className="mt-1.5 max-w-[28ch] text-[13px] leading-relaxed text-zinc-400">
+                    You reached all {filteredSteps.length} hook steps here. Pull the latest catalog and reshuffle for a fresh queue.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => void handleRefresh()}
+                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#E11D48] px-5 py-2.5 text-xs font-semibold text-white transition-transform active:scale-[0.97]"
+                  >
+                    <ArrowsClockwise size={15} weight="bold" />
+                    <span>Shuffle fresh mix</span>
+                  </button>
+                </section>
               </div>
             ) : (
-              /* Clean empty states for Saved tab or strict filters */
+              /* Clean empty states */
               <div className="flex h-full w-full flex-col items-center justify-center px-8 text-center">
                 <div className="liquid-glass mb-4 flex h-14 w-14 items-center justify-center rounded-2xl text-zinc-400">
                   {tab === 'saved' ? (
                     <BookmarkSimple size={28} weight="regular" />
+                  ) : tab === 'gems' ? (
+                    <Sparkle size={28} weight="regular" />
                   ) : (
                     <FunnelX size={28} weight="regular" />
                   )}
                 </div>
                 <h2 className="font-display text-[22px] font-semibold tracking-tight text-zinc-100">
-                  {tab === 'saved' ? 'No saved hooks yet' : 'No matching steps'}
+                  {tab === 'saved'
+                    ? 'No saved hooks yet'
+                    : tab === 'gems'
+                      ? 'No gems match filter'
+                      : 'No matching steps'}
                 </h2>
                 <p className="mt-1.5 max-w-[28ch] text-[13px] leading-relaxed text-zinc-400">
                   {tab === 'saved'
                     ? 'Tap Save on any hook step to build your personal practice queue.'
-                    : 'Loosen your style or difficulty filter to see more hook steps.'}
+                    : 'Clear search or loosen your style and difficulty filter.'}
                 </p>
                 <button
                   type="button"
                   onClick={() => {
                     resetFilters()
-                    setTab('for-you')
+                    setTab('fresh')
                   }}
                   className="mt-5 rounded-full border border-[#E11D48]/50 bg-[#E11D48] px-5 py-2 text-xs font-semibold text-white transition-transform active:scale-[0.97]"
                 >
-                  Browse feed
+                  Browse fresh mix
                 </button>
               </div>
             )}
@@ -345,13 +502,36 @@ export default function App() {
               )}
             </AnimatePresence>
 
+            <SearchSheet
+              open={searchOpen}
+              query={searchQuery}
+              matchCount={filteredSteps.length}
+              onQueryChange={(q) => {
+                setSearchQuery(q)
+                setActiveIndex(0)
+                if (feedRef.current) feedRef.current.scrollTo({ top: 0, behavior: 'auto' })
+              }}
+              onClose={() => setSearchOpen(false)}
+            />
+
             <FilterSheet
               open={filterOpen}
               styleFilter={styleFilter}
               difficultyFilter={difficultyFilter}
               matchCount={filteredSteps.length}
+              watchedCount={state.watchedIds.length}
+              hiddenBrokenCount={state.brokenIds.length}
               onStyleChange={setStyleFilter}
               onDifficultyChange={setDifficultyFilter}
+              onRestoreHidden={() => {
+                clearBroken()
+                showToast('Restored hidden videos')
+              }}
+              onResetWatched={() => {
+                clearWatched()
+                setShuffleSeed(Date.now())
+                showToast('All steps marked unseen')
+              }}
               onReset={resetFilters}
               onClose={() => setFilterOpen(false)}
             />

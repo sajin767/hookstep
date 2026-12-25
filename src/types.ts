@@ -1,6 +1,14 @@
-export type DanceStyle = 'Bollywood' | 'K-Pop' | 'Hip-Hop' | 'Pop' | 'Afrobeats'
+export type DanceStyle =
+  | 'Bollywood'
+  | 'South Indian'
+  | 'Punjabi'
+  | 'K-Pop'
+  | 'Hip-Hop'
+  | 'Pop'
+  | 'Afrobeats'
+
 export type Difficulty = 'Beginner' | 'Intermediate' | 'Sharp'
-export type FeedTab = 'for-you' | 'saved'
+export type FeedTab = 'fresh' | 'gems' | 'saved'
 export type SlidePanel = 'clip' | 'tutorial'
 
 export interface CountStep {
@@ -24,14 +32,26 @@ export interface HookStepItem {
   tutorialVideoId: string
   clipNote: string
   counts: CountStep[]
+  isGem?: boolean
   isCustom?: boolean
+}
+
+export interface CatalogPayload {
+  version: number
+  updatedAt: string
+  count: number
+  items: HookStepItem[]
 }
 
 export interface HookstepState {
   likedIds: string[]
   savedIds: string[]
   learnedIds: string[]
+  watchedIds: string[]
+  brokenIds: string[]
   customSteps: HookStepItem[]
+  remoteCatalog: HookStepItem[]
+  remoteUpdatedAt: string | null
   isMuted: boolean
   seenPeek: boolean
 }

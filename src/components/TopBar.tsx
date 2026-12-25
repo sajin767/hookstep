@@ -1,12 +1,21 @@
 import { motion } from 'framer-motion'
-import { Plus, SlidersHorizontal } from '@phosphor-icons/react'
+import {
+  ArrowsClockwise,
+  MagnifyingGlass,
+  Plus,
+  SlidersHorizontal,
+} from '@phosphor-icons/react'
 import type { FeedTab } from '../types'
 
 interface TopBarProps {
   tab: FeedTab
   savedCount: number
   hasActiveFilter: boolean
+  isRefreshing: boolean
+  hasSearch: boolean
   onTabChange: (tab: FeedTab) => void
+  onRefresh: () => void
+  onOpenSearch: () => void
   onOpenFilter: () => void
   onOpenAdd: () => void
 }
@@ -17,85 +26,117 @@ export function TopBar({
   tab,
   savedCount,
   hasActiveFilter,
+  isRefreshing,
+  hasSearch,
   onTabChange,
+  onRefresh,
+  onOpenSearch,
   onOpenFilter,
   onOpenAdd,
 }: TopBarProps) {
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-50 flex items-center justify-between px-3 pt-[max(0.7rem,env(safe-area-inset-top))] pb-2">
-      {/* Left compact add custom clip button */}
-      <button
-        type="button"
-        onClick={onOpenAdd}
-        aria-label="Add custom hook step"
-        data-testid="add-step-btn"
-        className="liquid-glass pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full text-zinc-100 transition-transform active:scale-[0.92]"
-      >
-        <Plus size={16} weight="bold" />
-      </button>
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-50 flex items-center justify-between gap-1.5 px-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
+      {/* Left compact actions: Add + Search */}
+      <div className="pointer-events-auto flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={onOpenAdd}
+          aria-label="Add custom hook step"
+          data-testid="add-step-btn"
+          className="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-zinc-100 transition-transform active:scale-[0.92]"
+        >
+          <Plus size={15} weight="bold" />
+        </button>
 
-      {/* Center segmented feed tabs (For You | Saved) */}
+        <button
+          type="button"
+          onClick={onOpenSearch}
+          aria-label="Search hook steps"
+          data-testid="search-btn"
+          className={`liquid-glass relative flex h-8 w-8 items-center justify-center rounded-full transition-transform active:scale-[0.92] ${
+            hasSearch ? 'border-[#E11D48]/50 text-white' : 'text-zinc-100'
+          }`}
+        >
+          <MagnifyingGlass size={15} weight={hasSearch ? 'bold' : 'regular'} />
+          {hasSearch && (
+            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
+          )}
+        </button>
+      </div>
+
+      {/* Center segmented feed tabs (Fresh | Gems | Saved) */}
       <nav
         aria-label="Feed tabs"
         className="liquid-glass pointer-events-auto inline-flex items-center gap-0.5 rounded-full p-0.5"
       >
-        <button
-          type="button"
-          onClick={() => onTabChange('for-you')}
-          data-testid="tab-for-you"
-          className={`relative rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${
-            tab === 'for-you' ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
-          }`}
-        >
-          {tab === 'for-you' && (
-            <motion.span
-              layoutId="topTabActive"
-              transition={SPRING_PILL}
-              className="absolute inset-0 rounded-full bg-white/[0.12] border border-white/15"
-            />
-          )}
-          <span className="relative z-10">For You</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onTabChange('saved')}
-          data-testid="tab-saved"
-          className={`relative inline-flex items-center gap-1 rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${
-            tab === 'saved' ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
-          }`}
-        >
-          {tab === 'saved' && (
-            <motion.span
-              layoutId="topTabActive"
-              transition={SPRING_PILL}
-              className="absolute inset-0 rounded-full bg-white/[0.12] border border-white/15"
-            />
-          )}
-          <span className="relative z-10">Saved</span>
-          {savedCount > 0 && (
-            <span className="relative z-10 font-mono-num rounded-full bg-[#E11D48] px-1.5 text-[9.5px] leading-4 font-semibold text-white">
-              {savedCount}
-            </span>
-          )}
-        </button>
+        {(
+          [
+            { id: 'fresh', label: 'Fresh' },
+            { id: 'gems', label: 'Gems' },
+            { id: 'saved', label: 'Saved' },
+          ] as const
+        ).map((item) => {
+          const active = tab === item.id
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onTabChange(item.id)}
+              data-testid={`tab-${item.id}`}
+              className={`relative inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
+                active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
+              }`}
+            >
+              {active && (
+                <motion.span
+                  layoutId="topTabActive"
+                  transition={SPRING_PILL}
+                  className="absolute inset-0 rounded-full border border-white/15 bg-white/[0.12]"
+                />
+              )}
+              <span className="relative z-10">{item.label}</span>
+              {item.id === 'saved' && savedCount > 0 && (
+                <span className="relative z-10 font-mono-num rounded-full bg-[#E11D48] px-1 text-[9px] leading-[15px] font-semibold text-white">
+                  {savedCount}
+                </span>
+              )}
+            </button>
+          )
+        })}
       </nav>
 
-      {/* Right style/difficulty filter button */}
-      <button
-        type="button"
-        onClick={onOpenFilter}
-        aria-label="Filter hook steps"
-        data-testid="filter-btn"
-        className={`liquid-glass pointer-events-auto relative flex h-8 w-8 items-center justify-center rounded-full transition-transform active:scale-[0.92] ${
-          hasActiveFilter ? 'text-white border-[#E11D48]/50' : 'text-zinc-100'
-        }`}
-      >
-        <SlidersHorizontal size={16} weight={hasActiveFilter ? 'fill' : 'regular'} />
-        {hasActiveFilter && (
-          <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
-        )}
-      </button>
+      {/* Right compact actions: Refresh/Shuffle + Filter */}
+      <div className="pointer-events-auto flex items-center gap-1.5">
+        <button
+          type="button"
+          onClick={onRefresh}
+          aria-label="Refresh and shuffle feed"
+          data-testid="refresh-btn"
+          title="Pull latest catalog & shuffle fresh mix"
+          className="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-zinc-100 transition-transform active:scale-[0.92]"
+        >
+          <ArrowsClockwise
+            size={15}
+            weight="bold"
+            className={isRefreshing ? 'animate-spin text-[#E11D48]' : ''}
+          />
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenFilter}
+          aria-label="Filter hook steps"
+          data-testid="filter-btn"
+          className={`liquid-glass relative flex h-8 w-8 items-center justify-center rounded-full transition-transform active:scale-[0.92] ${
+            hasActiveFilter ? 'border-[#E11D48]/50 text-white' : 'text-zinc-100'
+          }`}
+        >
+          <SlidersHorizontal size={15} weight={hasActiveFilter ? 'fill' : 'regular'} />
+          {hasActiveFilter && (
+            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
+          )}
+        </button>
+      </div>
     </header>
   )
 }
