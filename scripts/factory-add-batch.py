@@ -50,7 +50,6 @@ FACTORY_POOL = [
     ("Pushpa Pushpa", "Pushpa 2", "South Indian", "Sharp", 124),
     ("Peelings", "Pushpa 2", "South Indian", "Sharp", 132),
     ("Chuttamalle", "Devara", "South Indian", "Beginner", 112),
-    ("Kalaavathi Hook Step", "Thaman S", "South Indian", "Beginner", 118),
     ("Whistle Podu", "GOAT", "South Indian", "Intermediate", 128),
     ("Lover", "Diljit Dosanjh", "Punjabi", "Beginner", 110),
     ("Born To Shine", "Diljit Dosanjh", "Punjabi", "Beginner", 108),

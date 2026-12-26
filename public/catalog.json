@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-25T20:13:55.390730Z",
-  "count": 55,
+  "updatedAt": "2026-12-26T02:31:25.062954Z",
+  "count": 59,
   "items": [
     {
       "id": "kala-chashma",
@@ -1907,6 +1907,146 @@
       "likesBase": 12000,
       "clipVideoId": "1zttD6Dnf_M",
       "tutorialVideoId": "0I8vwgrt91M",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "muqabla-bollywood",
+      "title": "Muqabla Hook Step",
+      "song": "Muqabla",
+      "artist": "Street Dancer 3D",
+      "creatorHandle": "@tusharjaindance",
+      "tutorialCreator": "Dance FreaX",
+      "style": "Bollywood",
+      "difficulty": "Sharp",
+      "bpm": 118,
+      "durationLabel": "1:27",
+      "likesBase": 79790,
+      "clipVideoId": "TLWO0l-L5bw",
+      "tutorialVideoId": "EiXhUR2Lyvg",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "vaathi-coming-south-indian",
+      "title": "Vaathi Coming Hook Step",
+      "song": "Vaathi Coming",
+      "artist": "Master",
+      "creatorHandle": "@dancewithkanika",
+      "tutorialCreator": "Sanju Dot Dance",
+      "style": "South Indian",
+      "difficulty": "Beginner",
+      "bpm": 128,
+      "durationLabel": "1:25",
+      "likesBase": 60125,
+      "clipVideoId": "n4unLD3zcLQ",
+      "tutorialVideoId": "JA_xUhjbNbk",
+      "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "born-to-shine-punjabi",
+      "title": "Born To Shine Hook Step",
+      "song": "Born To Shine",
+      "artist": "Diljit Dosanjh",
+      "creatorHandle": "@shaahibhangra",
+      "tutorialCreator": "Ronit Ranjha",
+      "style": "Punjabi",
+      "difficulty": "Beginner",
+      "bpm": 108,
+      "durationLabel": "0:33",
+      "likesBase": 12000,
+      "clipVideoId": "tmalVH-9zGk",
+      "tutorialVideoId": "YbKXW2XahPo",
+      "clipNote": "Verified Punjabi hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "garmi-bollywood",
+      "title": "Garmi Hook Step",
+      "song": "Garmi",
+      "artist": "Street Dancer 3D",
+      "creatorHandle": "@mrt",
+      "tutorialCreator": "Deepak Tulsyan",
+      "style": "Bollywood",
+      "difficulty": "Sharp",
+      "bpm": 112,
+      "durationLabel": "1:02",
+      "likesBase": 12000,
+      "clipVideoId": "uWmfqSK4JuY",
+      "tutorialVideoId": "-9n_BBR1UHw",
       "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
       "isGem": true,
       "counts": [
