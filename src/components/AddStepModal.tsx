@@ -95,7 +95,7 @@ export function AddStepModal({ open, onClose, onAdd }: AddStepModalProps) {
 
             <div className="flex items-center justify-between">
               <h3 className="font-display text-[17px] font-semibold tracking-tight text-zinc-100">
-                Add Hook Step
+                Add hook step
               </h3>
               <button
                 type="button"
@@ -264,7 +264,7 @@ export function AddStepModal({ open, onClose, onAdd }: AddStepModalProps) {
                 type="submit"
                 className="mt-2 w-full rounded-full bg-[#E11D48] py-2.5 text-xs font-semibold text-white transition-transform active:scale-[0.98]"
               >
-                Add to Feed
+                Add to feed
               </button>
             </div>
           </motion.form>

@@ -24,20 +24,20 @@ export function SearchSheet({
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: 0.15 } }}
           onClick={onClose}
           className="absolute inset-0 z-60 bg-zinc-950/60 backdrop-blur-sm"
         >
           <motion.div
             initial={{ y: -24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -16, opacity: 0 }}
+            exit={{ y: -16, opacity: 0, transition: { duration: 0.15 } }}
             transition={{ type: 'spring', stiffness: 360, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
             className="border-b border-white/10 bg-[#111114]/95 px-3.5 pt-[max(0.9rem,env(safe-area-inset-top))] pb-3.5 shadow-2xl"
           >
             <div className="flex items-center gap-2">
-              <div className="flex flex-1 items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3 py-2">
+              <div className="flex flex-1 items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3 py-2 transition-colors focus-within:border-[#E11D48]/60">
                 <MagnifyingGlass size={15} className="shrink-0 text-zinc-400" />
                 <input
                   type="search"
@@ -68,20 +68,27 @@ export function SearchSheet({
             </div>
 
             <div className="mt-2.5 flex items-center justify-between gap-2">
-              <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto">
-                {QUICK_TAGS.map((tag) => (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => onQueryChange(tag)}
-                    className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-zinc-300 hover:bg-white/[0.09] hover:text-white"
-                  >
-                    {tag}
-                  </button>
-                ))}
+              <div className="no-scrollbar fade-right-mask flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pr-5">
+                {QUICK_TAGS.map((tag) => {
+                  const active = query.trim().toLowerCase() === tag.toLowerCase()
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => onQueryChange(active ? '' : tag)}
+                      className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors active:scale-[0.96] ${
+                        active
+                          ? 'border-[#E11D48]/60 bg-[#E11D48] text-white'
+                          : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09] hover:text-white'
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  )
+                })}
               </div>
               <span className="font-mono-num shrink-0 text-[10.5px] text-zinc-400">
-                {matchCount} found
+                {matchCount} {matchCount === 1 ? 'step' : 'steps'}
               </span>
             </div>
           </motion.div>

@@ -53,7 +53,7 @@ export function FilterSheet({
 
             <div className="flex items-center justify-between">
               <h3 className="font-display text-[17px] font-semibold tracking-tight text-zinc-100">
-                Filter Hook Steps
+                Filter hook steps
               </h3>
               <button
                 type="button"

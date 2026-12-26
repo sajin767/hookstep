@@ -35,15 +35,16 @@ export function TopBar({
   onOpenAdd,
 }: TopBarProps) {
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-50 flex items-center justify-between gap-1.5 px-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-50 flex items-center justify-between gap-1.5 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
       {/* Left compact actions: Add + Search */}
       <div className="pointer-events-auto flex items-center gap-1.5">
         <button
           type="button"
           onClick={onOpenAdd}
           aria-label="Add custom hook step"
+          title="Add custom hook step"
           data-testid="add-step-btn"
-          className="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-zinc-100 transition-transform active:scale-[0.92]"
+          className="liquid-glass flex h-9 w-9 items-center justify-center rounded-full text-zinc-100 active:scale-[0.92]"
         >
           <Plus size={15} weight="bold" />
         </button>
@@ -52,8 +53,9 @@ export function TopBar({
           type="button"
           onClick={onOpenSearch}
           aria-label="Search hook steps"
+          title="Search hook steps"
           data-testid="search-btn"
-          className={`liquid-glass relative flex h-8 w-8 items-center justify-center rounded-full transition-transform active:scale-[0.92] ${
+          className={`liquid-glass relative flex h-9 w-9 items-center justify-center rounded-full active:scale-[0.92] ${
             hasSearch ? 'border-[#E11D48]/50 text-white' : 'text-zinc-100'
           }`}
         >
@@ -82,6 +84,7 @@ export function TopBar({
               key={item.id}
               type="button"
               onClick={() => onTabChange(item.id)}
+              aria-current={active ? 'page' : undefined}
               data-testid={`tab-${item.id}`}
               className={`relative inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
                 active ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
@@ -113,7 +116,7 @@ export function TopBar({
           aria-label="Refresh and shuffle feed"
           data-testid="refresh-btn"
           title="Pull latest catalog & shuffle fresh mix"
-          className="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-zinc-100 transition-transform active:scale-[0.92]"
+          className="liquid-glass flex h-9 w-9 items-center justify-center rounded-full text-zinc-100 active:scale-[0.92]"
         >
           <ArrowsClockwise
             size={15}
@@ -126,8 +129,9 @@ export function TopBar({
           type="button"
           onClick={onOpenFilter}
           aria-label="Filter hook steps"
+          title="Filter hook steps"
           data-testid="filter-btn"
-          className={`liquid-glass relative flex h-8 w-8 items-center justify-center rounded-full transition-transform active:scale-[0.92] ${
+          className={`liquid-glass relative flex h-9 w-9 items-center justify-center rounded-full active:scale-[0.92] ${
             hasActiveFilter ? 'border-[#E11D48]/50 text-white' : 'text-zinc-100'
           }`}
         >

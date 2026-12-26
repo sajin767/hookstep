@@ -232,15 +232,15 @@ export default function App() {
   // Global keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement | null)?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
-
+      // Escape always closes active sheets/modals, even when an input is focused
       if (e.key === 'Escape') {
         setFilterOpen(false)
         setAddOpen(false)
         setSearchOpen(false)
         return
       }
+      const tag = (e.target as HTMLElement | null)?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
       if (filterOpen || addOpen || searchOpen) return
 
       if (e.key === 'ArrowDown' || e.key === 'j') {
@@ -462,7 +462,7 @@ export default function App() {
                     End of this mix
                   </h2>
                   <p className="mt-1.5 max-w-[28ch] text-[13px] leading-relaxed text-zinc-400">
-                    You reached all {filteredSteps.length} hook steps here. Pull the latest catalog and reshuffle for a fresh queue.
+                    You reached all {filteredSteps.length} hook steps here. Pull the latest catalog and shuffle a fresh queue.
                   </p>
                   <button
                     type="button"

@@ -19,7 +19,7 @@ export function DesktopLeftRail({ totalSteps, learnedCount, unseenCount }: Deskt
           <span className="h-2 w-2 rounded-full bg-[#E11D48]" />
         </div>
         <p className="mt-1.5 text-[12px] text-zinc-400">
-          Hook steps only. Slide right to learn.
+          Hook steps only. Swipe left to learn.
         </p>
         <div className="mt-4 flex flex-col items-end gap-2">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono-num text-[11px] text-zinc-300">
@@ -47,7 +47,7 @@ export function DesktopLeftRail({ totalSteps, learnedCount, unseenCount }: Deskt
           </span>
         </div>
         <div className="flex items-center justify-end gap-2">
-          <span>Slide to tutorial</span>
+          <span>Open tutorial</span>
           <kbd className="font-mono-num rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-zinc-200">
             →
           </kbd>
@@ -117,7 +117,7 @@ export function DesktopRightRail({
       {/* Mode switcher synced with Clip <-> Tutorial slide */}
       <div>
         <p className="mb-2 font-mono-num text-[10px] tracking-[0.14em] text-zinc-500 uppercase">
-          Stage View
+          Stage view
         </p>
         <div className="liquid-glass inline-flex items-center rounded-full p-0.5">
           <button

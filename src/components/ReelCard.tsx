@@ -7,8 +7,9 @@ import {
   useTransform,
 } from 'framer-motion'
 import {
-  ArrowRight,
+  ArrowLeft,
   BookmarkSimple,
+  CaretLeft,
   CheckCircle,
   GraduationCap,
   Heart,
@@ -16,6 +17,7 @@ import {
   Pause,
   Play,
   ShareNetwork,
+  Sparkle,
   SpeakerHigh,
   SpeakerSlash,
   Trash,
@@ -107,12 +109,12 @@ export function ReelCard({
     width: 390,
   })
 
-  // 0 = Clip visible, 1 = Tutorial visible (drag RIGHT moves 0 -> 1)
+  // 0 = Clip visible, 1 = Tutorial visible (Tutorial sits to the RIGHT: swipe LEFT moves 0 -> 1)
   const progress = useMotionValue(activePanel === 'tutorial' ? 1 : 0)
-  const clipX = useTransform(progress, [0, 1], ['0%', '100%'])
+  const clipX = useTransform(progress, [0, 1], ['0%', '-100%'])
   const clipScale = useTransform(progress, [0, 1], [1, 0.94])
   const clipOpacity = useTransform(progress, [0, 1], [1, 0.55])
-  const tutX = useTransform(progress, [0, 1], ['-100%', '0%'])
+  const tutX = useTransform(progress, [0, 1], ['100%', '0%'])
   const tutScale = useTransform(progress, [0, 1], [0.96, 1])
 
   // Sync external panel changes (button click, keyboard arrow, desktop rail)
@@ -155,7 +157,7 @@ export function ReelCard({
     sendYouTubeCommand(tutIframeRef.current, cmd)
   }, [isMuted, activePanel, isActive])
 
-  // One-time subtle horizontal peek on first clip to teach swipe-right organically
+  // One-time subtle horizontal peek on first clip to teach swipe-left organically
   useEffect(() => {
     if (!isActive || !showPeekHint || activePanel !== 'clip') return
     const timer = window.setTimeout(() => {
@@ -224,6 +226,23 @@ export function ReelCard({
     [progress]
   )
 
+  // Edge gutter has no child buttons: block iframe pointer-events synchronously & capture immediately
+  // so even the fastest thumb flick never leaks into the YouTube iframe before React commits state.
+  const handleEdgePointerDown = useCallback(
+    (e: React.PointerEvent) => {
+      if (tutIframeRef.current) {
+        tutIframeRef.current.style.pointerEvents = 'none'
+      }
+      handlePointerDown(e)
+      try {
+        ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+      } catch {
+        // ignore
+      }
+    },
+    [handlePointerDown]
+  )
+
   const handlePointerMove = useCallback(
     (e: React.PointerEvent) => {
       const d = dragRef.current
@@ -250,8 +269,8 @@ export function ReelCard({
       }
 
       if (d.axis === 'x') {
-        // Drag RIGHT (dx > 0) pulls Tutorial from left (progress 0 -> 1)
-        const next = Math.max(0, Math.min(1, d.startProgress + dx / d.width))
+        // Swipe LEFT (dx < 0) pulls Tutorial in from the right (progress 0 -> 1)
+        const next = Math.max(0, Math.min(1, d.startProgress - dx / d.width))
         progress.set(next)
       }
     },
@@ -260,6 +279,9 @@ export function ReelCard({
 
   const handlePointerUp = useCallback(
     (e: React.PointerEvent) => {
+      if (tutIframeRef.current) {
+        tutIframeRef.current.style.pointerEvents = ''
+      }
       const d = dragRef.current
       if (!d.active) return
       const dx = e.clientX - d.startX
@@ -274,11 +296,11 @@ export function ReelCard({
       if (wasAxisX) {
         const cur = progress.get()
         if (d.startProgress < 0.5) {
-          // Starting on Clip -> drag right past 24% or fast flick opens Tutorial
-          settleProgress(cur > 0.24 || vx > 420 ? 1 : 0)
+          // Starting on Clip -> swipe LEFT past 22% or fast flick opens Tutorial
+          settleProgress(cur > 0.22 || vx < -380 ? 1 : 0)
         } else {
-          // Starting on Tutorial -> drag left past 24% or fast flick returns to Clip
-          settleProgress(cur < 0.76 || vx < -420 ? 0 : 1)
+          // Starting on Tutorial -> swipe RIGHT past 22% or fast flick returns to Clip
+          settleProgress(cur < 0.78 || vx > 380 ? 0 : 1)
         }
         return
       }
@@ -327,7 +349,7 @@ export function ReelCard({
       className="reel-slot relative h-full w-full shrink-0 snap-start snap-always overflow-hidden bg-[#0B0B0E] select-none"
       style={{ overscrollBehaviorX: 'none' }}
     >
-      {/* PANEL 2 (LEFT): TUTORIAL VIDEO PANEL — revealed by sliding RIGHT */}
+      {/* PANEL 2 (RIGHT): TUTORIAL VIDEO PANEL — revealed by swiping LEFT */}
       <motion.div
         aria-hidden={!isTutorialOpen}
         style={{ x: tutX, scale: tutScale }}
@@ -347,6 +369,7 @@ export function ReelCard({
           onSkipNext={onSkipNext}
           onHideBroken={onHideBroken}
           onGutterPointerDown={handlePointerDown}
+          onEdgePointerDown={handleEdgePointerDown}
           onGutterPointerMove={handlePointerMove}
           onGutterPointerUp={handlePointerUp}
         />
@@ -369,6 +392,7 @@ export function ReelCard({
           controls={false}
           isDragging={isDragging}
           label="Hook Step Clip"
+          hasActionRail={true}
           onProgress={(ratio) => {
             if (isActive && activePanel === 'clip') setPlayProgress(ratio)
           }}
@@ -392,7 +416,7 @@ export function ReelCard({
           style={{ background: 'var(--scrim-bottom)' }}
         />
 
-        {/* L5: Always-on transparent gesture shield over Clip iframe so swipe-right & tap work effortlessly */}
+        {/* L5: Always-on transparent gesture shield over Clip iframe so swipe-left & tap work effortlessly */}
         <div
           role="presentation"
           onPointerDown={handlePointerDown}
@@ -400,13 +424,19 @@ export function ReelCard({
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
           style={{ touchAction: 'pan-y' }}
-          className="absolute inset-0 z-35 cursor-grab active:cursor-grabbing"
+          className="absolute inset-0 z-20 cursor-grab active:cursor-grabbing"
           data-testid="clip-gesture-shield"
         />
 
-        {/* Subtle left-edge Tutorial indicator strip visible on drag peek */}
-        <div className="pointer-events-none absolute left-0 top-1/2 z-40 -translate-y-1/2 flex items-center pl-1.5 opacity-60">
-          <div className="h-10 w-1 rounded-full bg-white/35" />
+        {/* Subtle right-edge peek tab pointing to the Tutorial panel (positioned well clear of the action rail) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-[27%] z-40 flex -translate-y-1/2 items-center pr-0.5 opacity-60"
+        >
+          <div className="flex flex-col items-center gap-0.5 rounded-l-lg border border-r-0 border-white/15 bg-zinc-950/60 py-2.5 pl-0.5 pr-1">
+            <CaretLeft size={11} weight="bold" className="text-zinc-200" />
+            <div className="h-5 w-[2px] rounded-full bg-white/40" />
+          </div>
         </div>
 
         {/* Play/Pause center badge when paused */}
@@ -443,8 +473,8 @@ export function ReelCard({
           ))}
         </AnimatePresence>
 
-        {/* L6: Right-edge TikTok/Reels action rail */}
-        <div className="absolute right-3 bottom-24 z-40 flex flex-col items-center gap-3.5">
+        {/* L6: Right-edge action rail (uniform 44px touch rhythm, distinct clear labels) */}
+        <div className="absolute right-3 bottom-[max(4.4rem,calc(env(safe-area-inset-bottom)+4.1rem))] z-40 flex flex-col items-center gap-3">
           {/* Like */}
           <button
             type="button"
@@ -459,17 +489,17 @@ export function ReelCard({
               animate={{ scale: isLiked ? [1, 1.25, 1] : 1 }}
               transition={SPRING_POP}
               className={`liquid-glass flex h-11 w-11 items-center justify-center rounded-full ${
-                isLiked ? 'text-[#E11D48] border-[#E11D48]/35' : 'text-zinc-100'
+                isLiked ? 'text-[#E11D48] border-[#E11D48]/40 bg-[#E11D48]/15' : 'text-zinc-100'
               }`}
             >
-              <Heart size={22} weight={isLiked ? 'fill' : 'regular'} />
+              <Heart size={21} weight={isLiked ? 'fill' : 'regular'} />
             </motion.span>
-            <span className="font-mono-num text-[10px] font-medium text-zinc-200 drop-shadow">
+            <span className="font-mono-num text-scrim text-[10px] font-medium text-zinc-200">
               {formatCount(displayLikes)}
             </span>
           </button>
 
-          {/* Direct Tutorial Jump */}
+          {/* Direct Tutorial Jump (Primary accent CTA) */}
           <button
             type="button"
             onClick={(e) => {
@@ -480,11 +510,11 @@ export function ReelCard({
             data-testid="open-tutorial-btn"
             className="flex flex-col items-center gap-1 transition-transform active:scale-[0.88]"
           >
-            <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full border-[#E11D48]/45 bg-[#E11D48]/85 text-white">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#E11D48] text-white shadow-[0_8px_20px_-4px_rgba(225,29,72,0.55)]">
               <GraduationCap size={21} weight="fill" />
             </span>
-            <span className="text-[10px] font-semibold text-zinc-100 drop-shadow">
-              Learn
+            <span className="text-scrim text-[10px] font-semibold text-white">
+              Tutorial
             </span>
           </button>
 
@@ -500,17 +530,17 @@ export function ReelCard({
           >
             <span
               className={`liquid-glass flex h-11 w-11 items-center justify-center rounded-full ${
-                isSaved ? 'text-[#E11D48] border-[#E11D48]/35' : 'text-zinc-100'
+                isSaved ? 'text-[#E11D48] border-[#E11D48]/40 bg-[#E11D48]/15' : 'text-zinc-100'
               }`}
             >
-              <BookmarkSimple size={21} weight={isSaved ? 'fill' : 'regular'} />
+              <BookmarkSimple size={20} weight={isSaved ? 'fill' : 'regular'} />
             </span>
-            <span className="text-[10px] font-medium text-zinc-200 drop-shadow">
+            <span className="text-scrim text-[10px] font-medium text-zinc-200">
               {isSaved ? 'Saved' : 'Save'}
             </span>
           </button>
 
-          {/* Learned */}
+          {/* Mark Learned (clearly distinct from Tutorial CTA) */}
           <button
             type="button"
             onClick={(e) => {
@@ -522,13 +552,13 @@ export function ReelCard({
           >
             <span
               className={`liquid-glass flex h-11 w-11 items-center justify-center rounded-full ${
-                isLearned ? 'text-[#E11D48] border-[#E11D48]/35' : 'text-zinc-100'
+                isLearned ? 'text-emerald-400 border-emerald-400/40 bg-emerald-500/15' : 'text-zinc-100'
               }`}
             >
-              <CheckCircle size={21} weight={isLearned ? 'fill' : 'regular'} />
+              <CheckCircle size={20} weight={isLearned ? 'fill' : 'regular'} />
             </span>
-            <span className="text-[10px] font-medium text-zinc-200 drop-shadow">
-              {isLearned ? 'Done' : 'Learn?'}
+            <span className="text-scrim text-[10px] font-medium text-zinc-200">
+              {isLearned ? 'Done' : 'Mark'}
             </span>
           </button>
 
@@ -540,13 +570,13 @@ export function ReelCard({
               onToggleMute()
             }}
             aria-label={isMuted ? 'Unmute video' : 'Mute video'}
-            className="flex flex-col items-center gap-1 transition-transform active:scale-[0.88]"
+            className="flex flex-col items-center transition-transform active:scale-[0.88]"
           >
-            <span className="liquid-glass flex h-10 w-10 items-center justify-center rounded-full text-zinc-100">
+            <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full text-zinc-100">
               {isMuted ? (
-                <SpeakerSlash size={18} weight="regular" />
+                <SpeakerSlash size={19} weight="regular" />
               ) : (
-                <SpeakerHigh size={18} weight="fill" />
+                <SpeakerHigh size={19} weight="fill" />
               )}
             </span>
           </button>
@@ -559,10 +589,10 @@ export function ReelCard({
               onShare()
             }}
             aria-label="Share hook step link"
-            className="flex flex-col items-center gap-1 transition-transform active:scale-[0.88]"
+            className="flex flex-col items-center transition-transform active:scale-[0.88]"
           >
-            <span className="liquid-glass flex h-10 w-10 items-center justify-center rounded-full text-zinc-100">
-              <ShareNetwork size={18} weight="regular" />
+            <span className="liquid-glass flex h-11 w-11 items-center justify-center rounded-full text-zinc-100">
+              <ShareNetwork size={19} weight="regular" />
             </span>
           </button>
 
@@ -574,43 +604,43 @@ export function ReelCard({
                 onDeleteCustom()
               }}
               aria-label="Delete custom hook step"
-              className="flex flex-col items-center gap-1 transition-transform active:scale-[0.88]"
+              className="flex flex-col items-center transition-transform active:scale-[0.88]"
             >
-              <span className="liquid-glass flex h-9 w-9 items-center justify-center rounded-full text-zinc-300 hover:text-rose-400">
-                <Trash size={16} weight="regular" />
+              <span className="liquid-glass flex h-10 w-10 items-center justify-center rounded-full text-zinc-300 hover:text-rose-400">
+                <Trash size={17} weight="regular" />
               </span>
             </button>
           )}
         </div>
 
         {/* L6: Bottom-left metadata + song + rotating vinyl */}
-        <div className="pointer-events-none absolute left-3.5 right-20 bottom-[max(3.6rem,calc(env(safe-area-inset-bottom)+3.3rem))] z-40">
-          <div className="flex flex-wrap items-center gap-1.5 mb-2">
-            <span className="liquid-glass rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wide text-zinc-100 uppercase">
-              {item.style}
+        <div className="pointer-events-none absolute left-4 right-20 bottom-[max(4.4rem,calc(env(safe-area-inset-bottom)+4.1rem))] z-40">
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+            <span className="liquid-glass inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium text-zinc-100">
+              <span>{item.style}</span>
+              <span className="text-zinc-500">·</span>
+              <span className="text-zinc-300">{item.difficulty}</span>
             </span>
-            <span className="liquid-glass rounded-full px-2 py-0.5 text-[10px] font-medium text-zinc-300">
-              {item.difficulty}
-            </span>
+            <BeatPulse bpm={item.bpm} active={isActive && !isPaused && !isTutorialOpen} />
             {item.isGem && (
-              <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
-                Gem
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/35 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-200">
+                <Sparkle size={10} weight="fill" />
+                <span>Gem</span>
               </span>
             )}
-            <BeatPulse bpm={item.bpm} active={isActive && !isPaused && !isTutorialOpen} />
           </div>
 
-          <h2 className="font-display text-[21px] leading-tight font-semibold tracking-tight text-white drop-shadow-sm">
+          <h2 className="font-display text-scrim text-balance text-[23px] leading-[1.12] font-semibold tracking-[-0.025em] text-white">
             {item.title}
           </h2>
-          <p className="mt-1 line-clamp-2 max-w-[32ch] text-[12.5px] leading-snug text-zinc-200/90">
+          <p className="text-scrim mt-1.5 line-clamp-2 max-w-[30ch] text-[12.5px] leading-snug text-zinc-200/90">
             {item.clipNote}
           </p>
 
-          <div className="mt-2.5 flex items-center gap-2.5">
+          <div className="mt-3 flex items-center gap-2.5">
             {/* Rotating vinyl disc */}
             <div
-              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#18181B] shadow-inner ${
+              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/25 bg-[#18181B] shadow-inner ${
                 isActive && !isPaused && !isTutorialOpen ? 'vinyl-spin' : ''
               }`}
             >
@@ -619,17 +649,17 @@ export function ReelCard({
               </div>
             </div>
             <div className="min-w-0">
-              <p className="truncate text-[12px] font-semibold text-zinc-100">
+              <p className="text-scrim truncate text-[12px] font-semibold text-zinc-100">
                 {item.song} · <span className="font-normal text-zinc-300">{item.artist}</span>
               </p>
-              <p className="truncate text-[11px] text-zinc-400">
+              <p className="text-scrim truncate text-[11px] text-zinc-300/80">
                 {item.creatorHandle} · Tutorial by {item.tutorialCreator}
               </p>
             </div>
           </div>
         </div>
 
-        {/* L6: Signature bottom swipe-right-for-tutorial pill */}
+        {/* L6: Signature bottom swipe-left-for-tutorial pill + 2-dot panel indicator */}
         <div className="absolute inset-x-0 bottom-[max(0.85rem,env(safe-area-inset-bottom))] z-40 flex items-center justify-center px-4">
           <button
             type="button"
@@ -637,18 +667,21 @@ export function ReelCard({
               e.stopPropagation()
               settleProgress(1)
             }}
-            data-testid="slide-right-pill"
-            className="liquid-glass-strong inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11.5px] font-semibold text-zinc-100 transition-transform active:scale-[0.96]"
+            data-testid="slide-tutorial-pill"
+            className="liquid-glass-strong inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11.5px] font-semibold text-zinc-100 active:scale-[0.96]"
           >
-            <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
-            <span>Slide right for tutorial</span>
             <motion.span
-              animate={isActive && !isTutorialOpen ? { x: [0, 4, 0] } : { x: 0 }}
+              animate={isActive && !isTutorialOpen ? { x: [0, -4, 0] } : { x: 0 }}
               transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-              className="inline-flex text-zinc-300"
+              className="inline-flex text-[#E11D48]"
             >
-              <ArrowRight size={13} weight="bold" />
+              <ArrowLeft size={13} weight="bold" />
             </motion.span>
+            <span>Swipe left for tutorial</span>
+            <span className="ml-0.5 inline-flex items-center gap-1" aria-hidden="true">
+              <span className="h-1.5 w-3 rounded-full bg-[#E11D48]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+            </span>
           </button>
         </div>
 

@@ -23,6 +23,7 @@ interface VideoStageProps {
   controls?: boolean
   mirrored?: boolean
   isDragging?: boolean
+  hasActionRail?: boolean
   label: string
   onProgress?: (ratio: number) => void
   onPlayerState?: (state: number) => void
@@ -43,6 +44,7 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
       controls = false,
       mirrored = false,
       isDragging = false,
+      hasActionRail = false,
       label,
       onProgress,
       onPlayerState,
@@ -182,59 +184,72 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
           />
         )}
 
-        {/* Crisp fallback overlay when YouTube reports an embed error or stalls */}
+        {/* Crisp fallback card when YouTube reports an embed error or stalls.
+            Kept at z-25 and shifted clear of the right-edge action rail so metadata, buttons, and swipe stay usable! */}
         {shouldMount && hasProblem && (
-          <div className="absolute inset-0 z-45 flex flex-col items-center justify-center bg-[#0B0B0E]/90 px-6 text-center backdrop-blur-md">
-            <div className="liquid-glass mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-zinc-300">
-              <VideoCameraSlash size={24} weight="regular" />
-            </div>
-            <h3 className="font-display text-lg font-semibold tracking-tight text-zinc-100">
-              {errorCode !== null ? 'Video unavailable in-app' : 'Embed took too long'}
-            </h3>
-            <p className="mt-1.5 max-w-[28ch] text-xs leading-relaxed text-zinc-400">
-              {errorCode !== null
-                ? describeYouTubeError(errorCode)
-                : 'Your network or WebView stalled while loading this embed.'}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              {onSkipNext && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    if (onHideBroken) {
-                      onHideBroken()
-                    } else {
-                      onSkipNext()
-                    }
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#E11D48] px-4 py-2 text-xs font-semibold text-white transition-transform active:scale-[0.97]"
-                >
-                  <FastForward size={14} weight="fill" />
-                  <span>Skip &amp; hide</span>
-                </button>
-              )}
-              <a
-                href={getYouTubeWatchUrl(videoId)}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-zinc-100 transition-transform active:scale-[0.97]"
-              >
-                <ArrowSquareOut size={14} weight="bold" />
-                <span>YouTube</span>
-              </a>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  setRetryKey((k) => k + 1)
-                }}
-                className="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-zinc-300 transition-transform active:scale-[0.97]"
-              >
-                <ArrowClockwise size={14} weight="regular" />
-                <span>Retry</span>
-              </button>
+          <div
+            className={`pointer-events-none absolute inset-0 z-25 flex flex-col items-center justify-center pb-36 text-center ${
+              hasActionRail ? 'pl-4 pr-16' : 'px-6'
+            }`}
+            style={{
+              background:
+                'radial-gradient(circle at 46% 40%, rgba(9,9,11,0.55) 0%, rgba(9,9,11,0.84) 70%)',
+            }}
+          >
+            <div className="liquid-glass-strong pointer-events-auto flex w-full max-w-[264px] flex-col items-center rounded-2xl px-5 py-5">
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-zinc-200">
+                <VideoCameraSlash size={22} weight="regular" />
+              </div>
+              <h3 className="font-display text-[17px] font-semibold tracking-tight text-zinc-100">
+                {errorCode !== null ? 'Clip unavailable in-app' : 'Video took too long'}
+              </h3>
+              <p className="mt-1 text-[12px] leading-relaxed text-zinc-400">
+                {errorCode !== null
+                  ? describeYouTubeError(errorCode)
+                  : 'Network stalled loading this video. You can still swipe left for the tutorial.'}
+              </p>
+              <div className="mt-4 flex w-full flex-col gap-2">
+                {onSkipNext && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      if (onHideBroken) {
+                        onHideBroken()
+                      } else {
+                        onSkipNext()
+                      }
+                    }}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#E11D48] px-4 py-2 text-xs font-semibold text-white transition-transform active:scale-[0.96]"
+                  >
+                    <FastForward size={13} weight="fill" />
+                    <span>Skip &amp; hide</span>
+                  </button>
+                )}
+                <div className="grid w-full grid-cols-2 gap-2">
+                  <a
+                    href={getYouTubeWatchUrl(videoId)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="liquid-glass inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-zinc-100 active:scale-[0.96]"
+                  >
+                    <ArrowSquareOut size={13} weight="bold" />
+                    <span>YouTube</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setRetryKey((k) => k + 1)
+                    }}
+                    className="liquid-glass inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-zinc-300 active:scale-[0.96]"
+                  >
+                    <ArrowClockwise size={13} weight="regular" />
+                    <span>Retry</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}
