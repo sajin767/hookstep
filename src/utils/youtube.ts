@@ -62,7 +62,14 @@ export function getYouTubeThumbUrl(videoId: string): string {
 
 export function sendYouTubeCommand(
   iframe: HTMLIFrameElement | null,
-  func: 'playVideo' | 'pauseVideo' | 'mute' | 'unMute' | 'addEventListener',
+  func:
+    | 'playVideo'
+    | 'pauseVideo'
+    | 'mute'
+    | 'unMute'
+    | 'addEventListener'
+    | 'setPlaybackRate'
+    | 'seekTo',
   args: unknown[] = []
 ): void {
   if (!iframe?.contentWindow) return
@@ -74,6 +81,13 @@ export function sendYouTubeCommand(
   } catch {
     // Ignore cross-origin command errors gracefully
   }
+}
+
+export function formatSeconds(seconds: number): string {
+  const safe = Math.max(0, Math.floor(seconds))
+  const m = Math.floor(safe / 60)
+  const s = safe % 60
+  return `${m}:${String(s).padStart(2, '0')}`
 }
 
 export function sendYouTubeListening(iframe: HTMLIFrameElement | null, id: string): void {

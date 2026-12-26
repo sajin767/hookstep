@@ -14,6 +14,8 @@ const DEFAULT_STATE: HookstepState = {
   remoteUpdatedAt: null,
   isMuted: true,
   seenPeek: false,
+  mirrorTutorial: false,
+  autoSkipBroken: true,
 }
 
 function readStorage(): HookstepState {
@@ -32,6 +34,8 @@ function readStorage(): HookstepState {
       remoteUpdatedAt: typeof parsed.remoteUpdatedAt === 'string' ? parsed.remoteUpdatedAt : null,
       isMuted: typeof parsed.isMuted === 'boolean' ? parsed.isMuted : true,
       seenPeek: typeof parsed.seenPeek === 'boolean' ? parsed.seenPeek : false,
+      mirrorTutorial: typeof parsed.mirrorTutorial === 'boolean' ? parsed.mirrorTutorial : false,
+      autoSkipBroken: typeof parsed.autoSkipBroken === 'boolean' ? parsed.autoSkipBroken : true,
     }
   } catch {
     return DEFAULT_STATE
@@ -128,6 +132,14 @@ export function useHookstepStore() {
     setState((prev) => (prev.seenPeek ? prev : { ...prev, seenPeek: true }))
   }, [])
 
+  const toggleMirrorTutorial = useCallback(() => {
+    setState((prev) => ({ ...prev, mirrorTutorial: !prev.mirrorTutorial }))
+  }, [])
+
+  const toggleAutoSkipBroken = useCallback(() => {
+    setState((prev) => ({ ...prev, autoSkipBroken: !prev.autoSkipBroken }))
+  }, [])
+
   const addCustomStep = useCallback((item: HookStepItem) => {
     setState((prev) => ({
       ...prev,
@@ -159,6 +171,8 @@ export function useHookstepStore() {
     toggleMute,
     setMuted,
     markPeekSeen,
+    toggleMirrorTutorial,
+    toggleAutoSkipBroken,
     addCustomStep,
     removeCustomStep,
   }

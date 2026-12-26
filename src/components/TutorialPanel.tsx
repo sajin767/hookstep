@@ -1,4 +1,4 @@
-import { forwardRef, useState } from 'react'
+import { forwardRef, useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft,
@@ -9,11 +9,17 @@ import {
   CheckCircle,
   FlipHorizontal,
   GraduationCap,
+  Repeat,
+  X,
 } from '@phosphor-icons/react'
 import type { HookStepItem } from '../types'
-import { getYouTubeWatchUrl } from '../utils/youtube'
+import { hapticLight } from '../utils/haptics'
+import { formatSeconds, getYouTubeWatchUrl, sendYouTubeCommand } from '../utils/youtube'
 import { BeatPulse } from './BeatPulse'
 import { VideoStage } from './VideoStage'
+
+const SPEED_OPTIONS = [0.5, 0.75, 1] as const
+type PlaybackSpeed = (typeof SPEED_OPTIONS)[number]
 
 interface TutorialPanelProps {
   item: HookStepItem
@@ -22,7 +28,9 @@ interface TutorialPanelProps {
   shouldMountVideo: boolean
   isMuted: boolean
   isLearned: boolean
+  mirrored: boolean
   isDragging: boolean
+  onToggleMirror: () => void
   onBackToClip: () => void
   onToggleLearned: () => void
   onSkipNext?: () => void
@@ -42,7 +50,9 @@ export const TutorialPanel = forwardRef<HTMLIFrameElement, TutorialPanelProps>(
       shouldMountVideo,
       isMuted,
       isLearned,
+      mirrored,
       isDragging,
+      onToggleMirror,
       onBackToClip,
       onToggleLearned,
       onSkipNext,
@@ -54,8 +64,90 @@ export const TutorialPanel = forwardRef<HTMLIFrameElement, TutorialPanelProps>(
     },
     ref
   ) {
-    const [mirrored, setMirrored] = useState(false)
     const [showCounts, setShowCounts] = useState(true)
+    const [speed, setSpeed] = useState<PlaybackSpeed>(1)
+    const [loopA, setLoopA] = useState<number | null>(null)
+    const [loopB, setLoopB] = useState<number | null>(null)
+    const [drillCount, setDrillCount] = useState<string | null>(null)
+    const currentTimeRef = useRef(0)
+    const lastSeekRef = useRef(0)
+
+    const getIframe = useCallback((): HTMLIFrameElement | null => {
+      return typeof ref === 'function' ? null : (ref?.current ?? null)
+    }, [ref])
+
+    // Reset loop markers & active drill row when switching tutorials
+    useEffect(() => {
+      setLoopA(null)
+      setLoopB(null)
+      setDrillCount(null)
+      currentTimeRef.current = 0
+      lastSeekRef.current = 0
+    }, [item.tutorialVideoId])
+
+    const applyPlaybackRate = useCallback(
+      (rate: PlaybackSpeed) => {
+        sendYouTubeCommand(getIframe(), 'setPlaybackRate', [rate])
+      },
+      [getIframe]
+    )
+
+    const handleSpeedSelect = useCallback(
+      (rate: PlaybackSpeed) => {
+        hapticLight()
+        setSpeed(rate)
+        applyPlaybackRate(rate)
+      },
+      [applyPlaybackRate]
+    )
+
+    const handleLoopTap = useCallback(() => {
+      hapticLight()
+      const now = currentTimeRef.current
+      if (loopA === null) {
+        setLoopA(now)
+        setLoopB(null)
+      } else if (loopB === null) {
+        if (now > loopA + 0.5) {
+          setLoopB(now)
+          sendYouTubeCommand(getIframe(), 'seekTo', [loopA, true])
+        } else {
+          // If user tapped too quickly, bump start point to current time
+          setLoopA(now)
+        }
+      } else {
+        setLoopA(null)
+        setLoopB(null)
+      }
+    }, [getIframe, loopA, loopB])
+
+    const handleClearLoop = useCallback(() => {
+      hapticLight()
+      setLoopA(null)
+      setLoopB(null)
+    }, [])
+
+    const handleTimeUpdate = useCallback(
+      (currentTime: number) => {
+        currentTimeRef.current = currentTime
+        if (
+          isActive &&
+          isTutorialVisible &&
+          loopA !== null &&
+          loopB !== null &&
+          currentTime >= loopB
+        ) {
+          const wallNow = Date.now()
+          if (wallNow - lastSeekRef.current > 650) {
+            lastSeekRef.current = wallNow
+            sendYouTubeCommand(getIframe(), 'seekTo', [loopA, true])
+          }
+        }
+      },
+      [getIframe, isActive, isTutorialVisible, loopA, loopB]
+    )
+
+    const loopActive = loopA !== null && loopB !== null
 
     return (
       <div className="relative flex h-full w-full flex-col bg-[#0B0B0E]">
@@ -87,9 +179,12 @@ export const TutorialPanel = forwardRef<HTMLIFrameElement, TutorialPanelProps>(
           <div className="flex items-center gap-1.5">
             <button
               type="button"
-              onClick={() => setMirrored((m) => !m)}
+              onClick={() => {
+                hapticLight()
+                onToggleMirror()
+              }}
               aria-pressed={mirrored}
-              title="Mirror video for easier practice"
+              title="Mirror video for easier practice (saved across steps)"
               className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition-all active:scale-[0.96] ${
                 mirrored
                   ? 'border-[#E11D48]/50 bg-[#E11D48]/20 text-white'
@@ -108,13 +203,17 @@ export const TutorialPanel = forwardRef<HTMLIFrameElement, TutorialPanelProps>(
             ref={ref}
             videoId={item.tutorialVideoId}
             title={item.title}
-            shouldMount={shouldMountVideo && isTutorialVisible}
+            shouldMount={shouldMountVideo}
             autoplay={isActive && isTutorialVisible}
-            mute={isMuted}
+            mute={isMuted || !isTutorialVisible}
             controls={true}
             mirrored={mirrored}
             isDragging={isDragging}
             label="Step-by-Step Tutorial"
+            onTimeUpdate={handleTimeUpdate}
+            onReady={() => {
+              if (speed !== 1) applyPlaybackRate(speed)
+            }}
             onSkipNext={onSkipNext}
             onHideBroken={onHideBroken}
           />
@@ -198,17 +297,106 @@ export const TutorialPanel = forwardRef<HTMLIFrameElement, TutorialPanelProps>(
                 transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                 className="mt-2.5 divide-y divide-white/[0.06] overflow-hidden border-t border-white/[0.06]"
               >
-                {item.counts.map((step) => (
-                  <li key={step.count} className="flex items-start gap-2.5 py-2">
-                    <span className="font-mono-num shrink-0 rounded-md border border-[#E11D48]/30 bg-[#E11D48]/12 px-1.5 py-0.5 text-[10px] font-semibold text-rose-200">
-                      {step.count}
-                    </span>
-                    <span className="text-[12px] leading-snug text-zinc-300">{step.cue}</span>
-                  </li>
-                ))}
+                {item.counts.map((step) => {
+                  const focused = drillCount === step.count
+                  return (
+                    <li
+                      key={step.count}
+                      onClick={() => {
+                        hapticLight()
+                        setDrillCount((prev) => (prev === step.count ? null : step.count))
+                      }}
+                      className={`-mx-2 flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-2 transition-colors ${
+                        focused ? 'bg-[#E11D48]/12' : 'hover:bg-white/[0.03]'
+                      }`}
+                    >
+                      <span
+                        className={`font-mono-num shrink-0 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
+                          focused
+                            ? 'border-[#E11D48]/60 bg-[#E11D48] text-white'
+                            : 'border-[#E11D48]/30 bg-[#E11D48]/12 text-rose-200'
+                        }`}
+                      >
+                        {step.count}
+                      </span>
+                      <span
+                        className={`text-[12px] leading-snug ${
+                          focused ? 'font-medium text-zinc-100' : 'text-zinc-300'
+                        }`}
+                      >
+                        {step.cue}
+                      </span>
+                    </li>
+                  )
+                })}
               </motion.ol>
             )}
           </AnimatePresence>
+
+          {/* Compact practice strip: slow-mo speed + A-B loop */}
+          <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5">
+            <div
+              className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] p-0.5"
+              role="group"
+              aria-label="Tutorial playback speed"
+            >
+              {SPEED_OPTIONS.map((rate) => {
+                const active = speed === rate
+                return (
+                  <button
+                    key={rate}
+                    type="button"
+                    onClick={() => handleSpeedSelect(rate)}
+                    aria-pressed={active}
+                    data-testid={`speed-${rate}`}
+                    className={`font-mono-num rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition-all active:scale-[0.95] ${
+                      active
+                        ? 'bg-[#E11D48] text-white'
+                        : 'text-zinc-300 hover:text-white'
+                    }`}
+                  >
+                    {rate}×
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={handleLoopTap}
+                aria-pressed={loopA !== null}
+                data-testid="ab-loop-btn"
+                title="Tap once to mark loop start A, again for end B"
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[10.5px] font-semibold transition-all active:scale-[0.95] ${
+                  loopActive
+                    ? 'border-emerald-400/45 bg-emerald-600/25 text-emerald-200'
+                    : loopA !== null
+                      ? 'border-amber-400/45 bg-amber-500/20 text-amber-200'
+                      : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:bg-white/[0.09]'
+                }`}
+              >
+                <Repeat size={12} weight={loopA !== null ? 'bold' : 'regular'} />
+                <span className="font-mono-num">
+                  {loopActive
+                    ? `${formatSeconds(loopA!)}-${formatSeconds(loopB!)}`
+                    : loopA !== null
+                      ? `A ${formatSeconds(loopA)} · Set B`
+                      : 'A-B loop'}
+                </span>
+              </button>
+              {loopA !== null && (
+                <button
+                  type="button"
+                  onClick={handleClearLoop}
+                  aria-label="Clear A-B loop"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-400 hover:text-white active:scale-[0.94]"
+                >
+                  <X size={11} weight="bold" />
+                </button>
+              )}
+            </div>
+          </div>
 
           {/* Action footer */}
           <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5">

@@ -23,6 +23,7 @@ import {
   Trash,
 } from '@phosphor-icons/react'
 import type { HookStepItem, SlidePanel } from '../types'
+import { hapticLight, hapticSuccess } from '../utils/haptics'
 import { formatCount, sendYouTubeCommand } from '../utils/youtube'
 import { BeatPulse } from './BeatPulse'
 import { TutorialPanel } from './TutorialPanel'
@@ -39,8 +40,10 @@ interface ReelCardProps {
   isSaved: boolean
   isLearned: boolean
   isMuted: boolean
+  mirrorTutorial: boolean
   showPeekHint: boolean
   onPeekDone: () => void
+  onToggleMirror: () => void
   onToggleLike: () => void
   onDoubleTapLike: () => void
   onToggleSave: () => void
@@ -49,6 +52,8 @@ interface ReelCardProps {
   onShare: () => void
   onSkipNext?: () => void
   onHideBroken?: () => void
+  onClipEmbedError?: (code: number) => void
+  onClipPlaying?: () => void
   onDeleteCustom?: () => void
 }
 
@@ -66,8 +71,10 @@ export function ReelCard({
   isSaved,
   isLearned,
   isMuted,
+  mirrorTutorial,
   showPeekHint,
   onPeekDone,
+  onToggleMirror,
   onToggleLike,
   onDoubleTapLike,
   onToggleSave,
@@ -76,6 +83,8 @@ export function ReelCard({
   onShare,
   onSkipNext,
   onHideBroken,
+  onClipEmbedError,
+  onClipPlaying,
   onDeleteCustom,
 }: ReelCardProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -88,6 +97,7 @@ export function ReelCard({
   const [clipPlayerState, setClipPlayerState] = useState<number>(-1)
   const [heartBursts, setHeartBursts] = useState<{ id: number; x: number; y: number }[]>([])
   const [hasMountedTutorial, setHasMountedTutorial] = useState(false)
+  const [preloadTutorial, setPreloadTutorial] = useState(false)
   const lastTapRef = useRef<{ time: number; x: number; y: number }>({ time: 0, x: 0, y: 0 })
 
   // Gesture tracking refs (zero React re-renders during drag)
@@ -117,6 +127,18 @@ export function ReelCard({
   const tutX = useTransform(progress, [0, 1], ['100%', '0%'])
   const tutScale = useTransform(progress, [0, 1], [0.96, 1])
 
+  // Quietly pre-mount active card's tutorial iframe after 1.2s so swipe-left feels instant
+  useEffect(() => {
+    if (!isActive || !shouldMountIframe) {
+      setPreloadTutorial(false)
+      return
+    }
+    const timer = window.setTimeout(() => {
+      setPreloadTutorial(true)
+    }, 1200)
+    return () => window.clearTimeout(timer)
+  }, [isActive, shouldMountIframe, item.tutorialVideoId])
+
   // Sync external panel changes (button click, keyboard arrow, desktop rail)
   useEffect(() => {
     const target = activePanel === 'tutorial' ? 1 : 0
@@ -126,16 +148,22 @@ export function ReelCard({
       onComplete: () => {
         if (target === 1) {
           sendYouTubeCommand(clipIframeRef.current, 'pauseVideo')
+          if (isActive) {
+            sendYouTubeCommand(tutIframeRef.current, isMuted ? 'mute' : 'unMute')
+            sendYouTubeCommand(tutIframeRef.current, 'playVideo')
+          }
         } else {
           sendYouTubeCommand(tutIframeRef.current, 'pauseVideo')
+          sendYouTubeCommand(tutIframeRef.current, 'mute')
           if (isActive && !isPaused) {
+            sendYouTubeCommand(clipIframeRef.current, isMuted ? 'mute' : 'unMute')
             sendYouTubeCommand(clipIframeRef.current, 'playVideo')
           }
         }
       },
     })
     return () => controls.stop()
-  }, [activePanel, progress, isActive, isPaused])
+  }, [activePanel, progress, isActive, isPaused, isMuted])
 
   // Reset pause & progress when moving away
   useEffect(() => {
@@ -150,11 +178,12 @@ export function ReelCard({
     }
   }, [isActive, activePanel, isPaused])
 
-  // Sync mute state via postMessage
+  // Sync mute state via postMessage (keep background preloaded tutorial muted)
   useEffect(() => {
-    const cmd = isMuted ? 'mute' : 'unMute'
-    sendYouTubeCommand(clipIframeRef.current, cmd)
-    sendYouTubeCommand(tutIframeRef.current, cmd)
+    const clipCmd = isMuted || activePanel !== 'clip' ? 'mute' : 'unMute'
+    const tutCmd = isMuted || activePanel !== 'tutorial' ? 'mute' : 'unMute'
+    sendYouTubeCommand(clipIframeRef.current, clipCmd)
+    sendYouTubeCommand(tutIframeRef.current, tutCmd)
   }, [isMuted, activePanel, isActive])
 
   // One-time subtle horizontal peek on first clip to teach swipe-left organically
@@ -195,18 +224,14 @@ export function ReelCard({
     (target: 0 | 1) => {
       if (target === 1) {
         setHasMountedTutorial(true)
-        if (navigator.vibrate) {
-          try {
-            navigator.vibrate(8)
-          } catch {
-            // ignore
-          }
-        }
+      }
+      if ((target === 1 ? 'tutorial' : 'clip') !== activePanel) {
+        hapticLight()
       }
       onPanelChange(target === 1 ? 'tutorial' : 'clip')
       animate(progress, target, SPRING_SLIDE)
     },
-    [onPanelChange, progress]
+    [activePanel, onPanelChange, progress]
   )
 
   const handlePointerDown = useCallback(
@@ -359,13 +384,22 @@ export function ReelCard({
           ref={tutIframeRef}
           item={item}
           isActive={isActive}
-          isTutorialVisible={isTutorialOpen || hasMountedTutorial}
-          shouldMountVideo={isActive && shouldMountIframe && isTutorialOpen}
+          isTutorialVisible={isTutorialOpen}
+          shouldMountVideo={
+            isActive &&
+            shouldMountIframe &&
+            (isTutorialOpen || hasMountedTutorial || preloadTutorial)
+          }
           isMuted={isMuted}
           isLearned={isLearned}
+          mirrored={mirrorTutorial}
           isDragging={isDragging}
+          onToggleMirror={onToggleMirror}
           onBackToClip={() => settleProgress(0)}
-          onToggleLearned={onToggleLearned}
+          onToggleLearned={() => {
+            hapticSuccess()
+            onToggleLearned()
+          }}
           onSkipNext={onSkipNext}
           onHideBroken={onHideBroken}
           onGutterPointerDown={handlePointerDown}
@@ -385,9 +419,9 @@ export function ReelCard({
           ref={clipIframeRef}
           videoId={item.clipVideoId}
           title={item.title}
-          shouldMount={isActive && shouldMountIframe && !isTutorialOpen && isNear}
+          shouldMount={isActive && shouldMountIframe && isNear}
           autoplay={isActive && !isTutorialOpen && !isPaused}
-          mute={isMuted}
+          mute={isMuted || isTutorialOpen}
           loop={true}
           controls={false}
           isDragging={isDragging}
@@ -398,6 +432,10 @@ export function ReelCard({
           }}
           onPlayerState={(st) => {
             setClipPlayerState(st)
+            if (st === 1 && isActive) onClipPlaying?.()
+          }}
+          onEmbedError={(code) => {
+            if (isActive) onClipEmbedError?.(code)
           }}
           onSkipNext={onSkipNext}
           onHideBroken={onHideBroken}

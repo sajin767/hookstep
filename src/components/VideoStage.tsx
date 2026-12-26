@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import {
   ArrowClockwise,
   ArrowSquareOut,
@@ -26,8 +26,10 @@ interface VideoStageProps {
   hasActionRail?: boolean
   label: string
   onProgress?: (ratio: number) => void
+  onTimeUpdate?: (currentTime: number, duration: number) => void
   onPlayerState?: (state: number) => void
   onEmbedError?: (code: number) => void
+  onReady?: () => void
   onSkipNext?: () => void
   onHideBroken?: () => void
 }
@@ -47,8 +49,10 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
       hasActionRail = false,
       label,
       onProgress,
+      onTimeUpdate,
       onPlayerState,
       onEmbedError,
+      onReady,
       onSkipNext,
       onHideBroken,
     },
@@ -126,20 +130,32 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
             info.duration > 0
           ) {
             onProgress?.(Math.max(0, Math.min(1, info.currentTime / info.duration)))
+            onTimeUpdate?.(info.currentTime, info.duration)
           }
         }
       }
       window.addEventListener('message', onMessage)
       return () => window.removeEventListener('message', onMessage)
-    }, [shouldMount, onEmbedError, onPlayerState, onProgress])
+    }, [shouldMount, onEmbedError, onPlayerState, onProgress, onTimeUpdate])
 
     const thumbUrl = getYouTubeThumbUrl(videoId)
-    const embedUrl = buildYouTubeEmbedUrl(videoId, {
-      autoplay,
-      mute,
-      loop,
-      controls,
-    })
+    // Capture initial autoplay/mute per video mount so runtime play/pause/mute/preload
+    // uses YouTube postMessage instead of changing iframe src and forcing a reload.
+    const initOptsRef = useRef({ autoplay, mute, playerKey })
+    if (initOptsRef.current.playerKey !== playerKey) {
+      initOptsRef.current = { autoplay, mute, playerKey }
+    }
+    const embedUrl = useMemo(
+      () =>
+        buildYouTubeEmbedUrl(videoId, {
+          autoplay: initOptsRef.current.autoplay,
+          mute: initOptsRef.current.mute,
+          loop,
+          controls,
+        }),
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [videoId, loop, controls, retryKey]
+    )
 
     const hasProblem = errorCode !== null || (timedOut && !loaded)
 
@@ -174,7 +190,11 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
               setLoaded(true)
               setTimedOut(false)
               sendYouTubeListening(localRef.current, playerKey)
-              window.setTimeout(() => sendYouTubeListening(localRef.current, playerKey), 600)
+              onReady?.()
+              window.setTimeout(() => {
+                sendYouTubeListening(localRef.current, playerKey)
+                onReady?.()
+              }, 600)
             }}
             className={`absolute inset-0 z-20 h-full w-full border-0 bg-[#0B0B0E] transition-opacity duration-300 ${
               loaded ? 'opacity-100' : 'opacity-0'

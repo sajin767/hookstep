@@ -54,4 +54,6 @@ export interface HookstepState {
   remoteUpdatedAt: string | null
   isMuted: boolean
   seenPeek: boolean
+  mirrorTutorial: boolean
+  autoSkipBroken: boolean
 }

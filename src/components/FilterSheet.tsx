@@ -9,8 +9,10 @@ interface FilterSheetProps {
   matchCount: number
   watchedCount: number
   hiddenBrokenCount: number
+  autoSkipBroken: boolean
   onStyleChange: (style: string) => void
   onDifficultyChange: (diff: string) => void
+  onToggleAutoSkipBroken: () => void
   onRestoreHidden: () => void
   onResetWatched: () => void
   onReset: () => void
@@ -24,8 +26,10 @@ export function FilterSheet({
   matchCount,
   watchedCount,
   hiddenBrokenCount,
+  autoSkipBroken,
   onStyleChange,
   onDifficultyChange,
+  onToggleAutoSkipBroken,
   onRestoreHidden,
   onResetWatched,
   onReset,
@@ -115,28 +119,44 @@ export function FilterSheet({
               </div>
             </div>
 
-            {(watchedCount > 0 || hiddenBrokenCount > 0) && (
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/[0.08] pt-3">
-                {watchedCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={onResetWatched}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-zinc-300 hover:text-white"
-                  >
-                    Reset watched ({watchedCount})
-                  </button>
-                )}
-                {hiddenBrokenCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={onRestoreHidden}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-zinc-300 hover:text-white"
-                  >
-                    Restore hidden ({hiddenBrokenCount})
-                  </button>
-                )}
-              </div>
-            )}
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/[0.08] pt-3">
+              <button
+                type="button"
+                onClick={onToggleAutoSkipBroken}
+                aria-pressed={autoSkipBroken}
+                data-testid="autoskip-toggle"
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors active:scale-[0.96] ${
+                  autoSkipBroken
+                    ? 'border-[#E11D48]/50 bg-[#E11D48]/18 text-rose-100'
+                    : 'border-white/10 bg-white/[0.04] text-zinc-400 hover:text-zinc-200'
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    autoSkipBroken ? 'bg-[#E11D48]' : 'bg-zinc-500'
+                  }`}
+                />
+                <span>Auto-skip unplayable: {autoSkipBroken ? 'On' : 'Off'}</span>
+              </button>
+              {watchedCount > 0 && (
+                <button
+                  type="button"
+                  onClick={onResetWatched}
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-zinc-300 hover:text-white"
+                >
+                  Reset watched ({watchedCount})
+                </button>
+              )}
+              {hiddenBrokenCount > 0 && (
+                <button
+                  type="button"
+                  onClick={onRestoreHidden}
+                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-zinc-300 hover:text-white"
+                >
+                  Restore hidden ({hiddenBrokenCount})
+                </button>
+              )}
+            </div>
 
             <div className="mt-5 flex items-center gap-2.5">
               <button

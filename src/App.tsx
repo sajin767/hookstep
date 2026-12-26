@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Capacitor } from '@capacitor/core'
+import { App as CapApp } from '@capacitor/app'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import {
   ArrowsClockwise,
@@ -21,6 +23,7 @@ import { FilterSheet } from './components/FilterSheet'
 import { ReelCard } from './components/ReelCard'
 import { SearchSheet } from './components/SearchSheet'
 import { TopBar } from './components/TopBar'
+import { hapticLight } from './utils/haptics'
 
 export default function App() {
   const {
@@ -36,6 +39,8 @@ export default function App() {
     setRemoteCatalog,
     toggleMute,
     markPeekSeen,
+    toggleMirrorTutorial,
+    toggleAutoSkipBroken,
     addCustomStep,
     removeCustomStep,
   } = useHookstepStore()
@@ -58,6 +63,8 @@ export default function App() {
   const feedRef = useRef<HTMLDivElement | null>(null)
   const toastTimerRef = useRef<number | null>(null)
   const settleTimerRef = useRef<number | null>(null)
+  const autoSkipTimerRef = useRef<number | null>(null)
+  const consecutiveSkipsRef = useRef(0)
 
   const showToast = useCallback((msg: string) => {
     setToast(msg)
@@ -221,6 +228,10 @@ export default function App() {
     const idx = Math.round(el.scrollTop / el.clientHeight)
     const clamped = Math.max(0, Math.min(filteredSteps.length - 1, idx))
     if (clamped !== activeIndex) {
+      if (autoSkipTimerRef.current) {
+        window.clearTimeout(autoSkipTimerRef.current)
+        autoSkipTimerRef.current = null
+      }
       setActiveIndex(clamped)
       const nextStep = filteredSteps[clamped]
       if (nextStep) {
@@ -228,6 +239,35 @@ export default function App() {
       }
     }
   }, [activeIndex, filteredSteps])
+
+  // Android hardware Back button: close sheets/modals -> return from Tutorial -> exit app
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return
+    const handle = CapApp.addListener('backButton', () => {
+      if (searchOpen) {
+        setSearchOpen(false)
+      } else if (filterOpen) {
+        setFilterOpen(false)
+      } else if (addOpen) {
+        setAddOpen(false)
+      } else if (activePanel === 'tutorial') {
+        hapticLight()
+        setActivePanel('clip')
+      } else {
+        void CapApp.exitApp()
+      }
+    })
+    return () => {
+      void handle.then((l) => l.remove())
+    }
+  }, [searchOpen, filterOpen, addOpen, activePanel, setActivePanel])
+
+  // Cleanup pending auto-skip timer on unmount
+  useEffect(() => {
+    return () => {
+      if (autoSkipTimerRef.current) window.clearTimeout(autoSkipTimerRef.current)
+    }
+  }, [])
 
   // Global keyboard shortcuts
   useEffect(() => {
@@ -403,11 +443,20 @@ export default function App() {
                       isSaved={state.savedIds.includes(item.id)}
                       isLearned={state.learnedIds.includes(item.id)}
                       isMuted={state.isMuted}
+                      mirrorTutorial={state.mirrorTutorial}
                       showPeekHint={idx === 0 && !state.seenPeek && tab === 'fresh'}
                       onPeekDone={markPeekSeen}
-                      onToggleLike={() => toggleLike(item.id)}
-                      onDoubleTapLike={() => setLiked(item.id, true)}
+                      onToggleMirror={toggleMirrorTutorial}
+                      onToggleLike={() => {
+                        hapticLight()
+                        toggleLike(item.id)
+                      }}
+                      onDoubleTapLike={() => {
+                        hapticLight()
+                        setLiked(item.id, true)
+                      }}
                       onToggleSave={() => {
+                        hapticLight()
                         toggleSave(item.id)
                         showToast(
                           state.savedIds.includes(item.id)
@@ -423,9 +472,35 @@ export default function App() {
                             : 'Marked as learned'
                         )
                       }}
-                      onToggleMute={toggleMute}
+                      onToggleMute={() => {
+                        hapticLight()
+                        toggleMute()
+                      }}
                       onShare={() => handleShare(item)}
-                      onSkipNext={() => scrollToIndex(idx + 1)}
+                      onSkipNext={() => {
+                        consecutiveSkipsRef.current = 0
+                        scrollToIndex(idx + 1)
+                      }}
+                      onClipPlaying={() => {
+                        consecutiveSkipsRef.current = 0
+                      }}
+                      onClipEmbedError={() => {
+                        if (
+                          !state.autoSkipBroken ||
+                          tab === 'saved' ||
+                          item.isCustom ||
+                          idx >= filteredSteps.length - 1 ||
+                          consecutiveSkipsRef.current >= 3
+                        ) {
+                          return
+                        }
+                        consecutiveSkipsRef.current += 1
+                        if (autoSkipTimerRef.current) window.clearTimeout(autoSkipTimerRef.current)
+                        autoSkipTimerRef.current = window.setTimeout(() => {
+                          showToast('Skipped unplayable clip')
+                          scrollToIndex(idx + 1)
+                        }, 1100)
+                      }}
                       onHideBroken={() => {
                         markBroken(item.id)
                         showToast('Hidden broken video')
@@ -544,8 +619,13 @@ export default function App() {
               matchCount={filteredSteps.length}
               watchedCount={state.watchedIds.length}
               hiddenBrokenCount={state.brokenIds.length}
+              autoSkipBroken={state.autoSkipBroken}
               onStyleChange={setStyleFilter}
               onDifficultyChange={setDifficultyFilter}
+              onToggleAutoSkipBroken={() => {
+                hapticLight()
+                toggleAutoSkipBroken()
+              }}
               onRestoreHidden={() => {
                 clearBroken()
                 showToast('Restored hidden videos')
