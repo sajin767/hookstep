@@ -122,8 +122,6 @@ SEEDS = [
      "how to get sturdy dance shorts", "get sturdy dance tutorial beginners", "Low center of gravity makes the foot kick-backs look clean.", True),
     ("shuffle-running-man", "Running Man Shuffle", "Classic Shuffle", "Melbourne Shuffle", "Hip-Hop", "Beginner", 128,
      "running man shuffle dance shorts", "running man shuffle tutorial beginner", "Land both feet flat every half-beat so it slides smoothly.", True),
-    ("moonwalk-glide", "Moonwalk Illusion", "Classic Glide", "Popping Basics", "Hip-Hop", "Intermediate", 116,
-     "moonwalk dance shorts tutorial", "how to moonwalk tutorial step by step", "Keep ALL weight on the arched toe while the flat foot glides back.", True),
     ("tshwala-bam", "Tshwala Bam Bounce", "Tshwala Bam", "TitoM & Yuppe", "Afrobeats", "Intermediate", 113,
      "Tshwala Bam dance shorts", "Tshwala Bam dance tutorial step by step", "Sync the alternating heel lift with a soft arm sweep.", False),
     ("unavailable-davido", "Unavailable Groove", "Unavailable", "Davido ft. Musa Keys", "Afrobeats", "Beginner", 112,

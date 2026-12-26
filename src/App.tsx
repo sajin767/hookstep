@@ -586,14 +586,14 @@ export default function App() {
               </div>
             )}
 
-            {/* Toast feedback */}
+            {/* Toast feedback (anchored cleanly above the swipe pill so it never overlaps Tap for sound) */}
             <AnimatePresence>
               {toast && (
                 <motion.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
-                  className="liquid-glass-strong pointer-events-none absolute left-1/2 top-16 z-60 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11.5px] font-medium text-zinc-100"
+                  className="liquid-glass-strong pointer-events-none absolute left-1/2 bottom-[max(4.1rem,calc(env(safe-area-inset-bottom)+3.7rem))] z-60 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[11.5px] font-medium text-zinc-100"
                 >
                   {toast}
                 </motion.div>

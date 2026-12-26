@@ -98,6 +98,10 @@ export function sendYouTubeListening(iframe: HTMLIFrameElement | null, id: strin
       '*'
     )
     iframe.contentWindow.postMessage(
+      JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onReady'], id }),
+      '*'
+    )
+    iframe.contentWindow.postMessage(
       JSON.stringify({ event: 'command', func: 'addEventListener', args: ['onError'], id }),
       '*'
     )

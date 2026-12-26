@@ -3,6 +3,7 @@ import {
   ArrowClockwise,
   ArrowSquareOut,
   FastForward,
+  Play,
   VideoCameraSlash,
 } from '@phosphor-icons/react'
 import {
@@ -10,6 +11,7 @@ import {
   describeYouTubeError,
   getYouTubeThumbUrl,
   getYouTubeWatchUrl,
+  sendYouTubeCommand,
   sendYouTubeListening,
 } from '../utils/youtube'
 
@@ -24,6 +26,7 @@ interface VideoStageProps {
   mirrored?: boolean
   isDragging?: boolean
   hasActionRail?: boolean
+  coverUntilPlaying?: boolean
   label: string
   onProgress?: (ratio: number) => void
   onTimeUpdate?: (currentTime: number, duration: number) => void
@@ -47,6 +50,7 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
       mirrored = false,
       isDragging = false,
       hasActionRail = false,
+      coverUntilPlaying = false,
       label,
       onProgress,
       onTimeUpdate,
@@ -62,17 +66,50 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
     useImperativeHandle(forwardedRef, () => localRef.current as HTMLIFrameElement)
 
     const [loaded, setLoaded] = useState(false)
+    const [playerState, setPlayerState] = useState(-1)
+    const [autoplayStalled, setAutoplayStalled] = useState(false)
     const [timedOut, setTimedOut] = useState(false)
     const [errorCode, setErrorCode] = useState<number | null>(null)
     const [retryKey, setRetryKey] = useState(0)
+
+    const autoplayRef = useRef(autoplay)
+    autoplayRef.current = autoplay
+    const muteRef = useRef(mute)
+    muteRef.current = mute
 
     const playerKey = `${videoId}-${label}-${retryKey}`
 
     useEffect(() => {
       setLoaded(false)
+      setPlayerState(-1)
+      setAutoplayStalled(false)
       setTimedOut(false)
       setErrorCode(null)
     }, [videoId, retryKey])
+
+    // If a reel clip wants autoplay but stays unstarted after mounting, retry muted once
+    // and show a subtle Hookstep play badge instead of YouTube's red button.
+    useEffect(() => {
+      if (!shouldMount || !coverUntilPlaying || !autoplay || errorCode !== null) {
+        setAutoplayStalled(false)
+        return
+      }
+      if (playerState === 1 || playerState === 3) {
+        setAutoplayStalled(false)
+        return
+      }
+      const retryTimer = window.setTimeout(() => {
+        sendYouTubeCommand(localRef.current, 'mute')
+        sendYouTubeCommand(localRef.current, 'playVideo')
+      }, 950)
+      const stallTimer = window.setTimeout(() => {
+        setAutoplayStalled(true)
+      }, 2500)
+      return () => {
+        window.clearTimeout(retryTimer)
+        window.clearTimeout(stallTimer)
+      }
+    }, [shouldMount, coverUntilPlaying, autoplay, playerState, errorCode, retryKey])
 
     useEffect(() => {
       if (!shouldMount || loaded || errorCode !== null) return
@@ -99,6 +136,18 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
           return
         }
 
+        if (payload.event === 'onReady') {
+          if (autoplayRef.current) {
+            // Start muted when requested (or for cover-until-playing reels) so Android WebView allows autoplay
+            if (muteRef.current || coverUntilPlaying) {
+              sendYouTubeCommand(localRef.current, 'mute')
+            }
+            sendYouTubeCommand(localRef.current, 'playVideo')
+          }
+          onReady?.()
+          return
+        }
+
         if (payload.event === 'onError' && typeof payload.info === 'number') {
           setErrorCode(payload.info)
           onEmbedError?.(payload.info)
@@ -106,6 +155,8 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
         }
 
         if (payload.event === 'onStateChange' && typeof payload.info === 'number') {
+          setPlayerState(payload.info)
+          if (payload.info === 1) setAutoplayStalled(false)
           onPlayerState?.(payload.info)
           return
         }
@@ -122,6 +173,8 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
             onEmbedError?.(info.error)
           }
           if (typeof info.playerState === 'number') {
+            setPlayerState(info.playerState)
+            if (info.playerState === 1) setAutoplayStalled(false)
             onPlayerState?.(info.playerState)
           }
           if (
@@ -136,11 +189,12 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
       }
       window.addEventListener('message', onMessage)
       return () => window.removeEventListener('message', onMessage)
-    }, [shouldMount, onEmbedError, onPlayerState, onProgress, onTimeUpdate])
+    }, [shouldMount, coverUntilPlaying, onEmbedError, onPlayerState, onProgress, onTimeUpdate, onReady])
 
     const thumbUrl = getYouTubeThumbUrl(videoId)
     // Capture initial autoplay/mute per video mount so runtime play/pause/mute/preload
     // uses YouTube postMessage instead of changing iframe src and forcing a reload.
+    // Reels with coverUntilPlaying always boot muted so Android WebView autoplay succeeds.
     const initOptsRef = useRef({ autoplay, mute, playerKey })
     if (initOptsRef.current.playerKey !== playerKey) {
       initOptsRef.current = { autoplay, mute, playerKey }
@@ -149,31 +203,43 @@ export const VideoStage = forwardRef<HTMLIFrameElement, VideoStageProps>(
       () =>
         buildYouTubeEmbedUrl(videoId, {
           autoplay: initOptsRef.current.autoplay,
-          mute: initOptsRef.current.mute,
+          mute: coverUntilPlaying ? true : initOptsRef.current.mute,
           loop,
           controls,
         }),
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      [videoId, loop, controls, retryKey]
+      [videoId, loop, controls, retryKey, coverUntilPlaying]
     )
 
     const hasProblem = errorCode !== null || (timedOut && !loaded)
+    const isPlaying = playerState === 1
+    // Keep clean cover frame visible until the clip is actually playing (hides YouTube's red play button flash)
+    const showCover = coverUntilPlaying && !hasProblem && !isPlaying
 
     return (
       <div className="relative h-full w-full overflow-hidden bg-[#111114]">
-        {/* Background thumbnail preview (fast visual anchor before iframe paints) */}
+        {/* Background thumbnail preview (fast visual anchor before video starts playing) */}
         <img
           src={thumbUrl}
           alt={title}
           loading="lazy"
-          className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
             mirrored ? '-scale-x-100' : ''
-          } ${loaded && !hasProblem ? 'opacity-20' : 'opacity-65'}`}
+          } ${showCover ? 'z-21 opacity-100' : loaded && !hasProblem ? 'z-0 opacity-0' : 'z-0 opacity-70'}`}
         />
 
-        {/* Skeleton shimmer while video frame initializes */}
-        {shouldMount && !loaded && !hasProblem && (
-          <div className="skeleton-shimmer absolute inset-0 z-10 opacity-45" aria-hidden="true" />
+        {/* Subtle loading shimmer while initializing */}
+        {shouldMount && (!loaded || showCover) && !autoplayStalled && !hasProblem && (
+          <div className="skeleton-shimmer pointer-events-none absolute inset-0 z-22 opacity-30" aria-hidden="true" />
+        )}
+
+        {/* Clean Hookstep play indicator only if autoplay stayed stalled (replaces YouTube's red button) */}
+        {shouldMount && showCover && autoplayStalled && (
+          <div className="pointer-events-none absolute inset-0 z-23 flex items-center justify-center">
+            <div className="liquid-glass-strong flex h-16 w-16 items-center justify-center rounded-full text-white">
+              <Play size={28} weight="fill" className="ml-0.5" />
+            </div>
+          </div>
         )}
 
         {/* Active YouTube iframe */}

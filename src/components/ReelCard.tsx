@@ -178,13 +178,13 @@ export function ReelCard({
     }
   }, [isActive, activePanel, isPaused])
 
-  // Sync mute state via postMessage (keep background preloaded tutorial muted)
+  // Sync mute state via postMessage (only unmute once playing so WebView autoplay isn't blocked)
   useEffect(() => {
-    const clipCmd = isMuted || activePanel !== 'clip' ? 'mute' : 'unMute'
+    const clipShouldMute = isMuted || activePanel !== 'clip' || clipPlayerState !== 1
     const tutCmd = isMuted || activePanel !== 'tutorial' ? 'mute' : 'unMute'
-    sendYouTubeCommand(clipIframeRef.current, clipCmd)
+    sendYouTubeCommand(clipIframeRef.current, clipShouldMute ? 'mute' : 'unMute')
     sendYouTubeCommand(tutIframeRef.current, tutCmd)
-  }, [isMuted, activePanel, isActive])
+  }, [isMuted, activePanel, isActive, clipPlayerState])
 
   // One-time subtle horizontal peek on first clip to teach swipe-left organically
   useEffect(() => {
@@ -352,15 +352,19 @@ export function ReelCard({
           lastTapRef.current = { time: 0, x: 0, y: 0 }
         } else {
           lastTapRef.current = { time: now, x: e.clientX, y: e.clientY }
-          setIsPaused((p) => {
-            const next = !p
-            sendYouTubeCommand(clipIframeRef.current, next ? 'pauseVideo' : 'playVideo')
-            return next
-          })
+          // If the clip hasn't started playing yet (or is paused/stalled), a tap always plays it
+          if (clipPlayerState !== 1 || isPaused) {
+            setIsPaused(false)
+            sendYouTubeCommand(clipIframeRef.current, isMuted ? 'mute' : 'unMute')
+            sendYouTubeCommand(clipIframeRef.current, 'playVideo')
+          } else {
+            setIsPaused(true)
+            sendYouTubeCommand(clipIframeRef.current, 'pauseVideo')
+          }
         }
       }
     },
-    [activePanel, onDoubleTapLike, progress, settleProgress]
+    [activePanel, clipPlayerState, isMuted, isPaused, onDoubleTapLike, progress, settleProgress]
   )
 
   const displayLikes = item.likesBase + (isLiked ? 1 : 0)
@@ -424,9 +428,17 @@ export function ReelCard({
           mute={isMuted || isTutorialOpen}
           loop={true}
           controls={false}
+          coverUntilPlaying={true}
           isDragging={isDragging}
           label="Hook Step Clip"
           hasActionRail={true}
+          onReady={() => {
+            if (isActive && !isTutorialOpen && !isPaused) {
+              // Always keep muted during autoplay handshake so Android WebView starts playback reliably
+              sendYouTubeCommand(clipIframeRef.current, 'mute')
+              sendYouTubeCommand(clipIframeRef.current, 'playVideo')
+            }
+          }}
           onProgress={(ratio) => {
             if (isActive && activePanel === 'clip') setPlayProgress(ratio)
           }}
