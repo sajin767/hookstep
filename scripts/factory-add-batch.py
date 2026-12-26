@@ -23,7 +23,6 @@ SRC_OUT = ROOT / "src" / "data" / "catalog.json"
 
 # Large rotating seed pool of trending & evergreen hook steps across all 7 styles
 FACTORY_POOL = [
-    ("Husn Tera Tauba Tauba", "Karan Aujla", "Bollywood", "Intermediate", 112),
     ("Taras", "Munjya", "Bollywood", "Intermediate", 118),
     ("Aayi Nai", "Stree 2", "Bollywood", "Beginner", 122),
     ("Soni Soni", "Ishq Vishk Rebound", "Bollywood", "Beginner", 118),
@@ -55,7 +54,6 @@ FACTORY_POOL = [
     ("Born To Shine", "Diljit Dosanjh", "Punjabi", "Beginner", 108),
     ("Excuses", "AP Dhillon", "Punjabi", "Beginner", 104),
     ("Admiring You", "Karan Aujla", "Punjabi", "Beginner", 108),
-    ("Tauba Tauba Punjabi", "Karan Aujla", "Punjabi", "Intermediate", 112),
     ("Laung Laachi", "Mannat Noor", "Punjabi", "Beginner", 118),
     ("Jalebi Baby", "Tesher", "Punjabi", "Beginner", 106),
     ("Seven", "Jungkook", "K-Pop", "Intermediate", 125),

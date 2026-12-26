@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-26T03:20:37.681407Z",
-  "count": 58,
+  "updatedAt": "2026-12-26T08:31:28.812034Z",
+  "count": 62,
   "items": [
     {
       "id": "kala-chashma",
@@ -2012,6 +2012,146 @@
       "likesBase": 12000,
       "clipVideoId": "uWmfqSK4JuY",
       "tutorialVideoId": "-9n_BBR1UHw",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "gallan-goodiyaan-bollywood",
+      "title": "Gallan Goodiyaan Hook Step",
+      "song": "Gallan Goodiyaan",
+      "artist": "Dil Dhadakne Do",
+      "creatorHandle": "@nrityanationoffici",
+      "tutorialCreator": "Dance With iDS",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 126,
+      "durationLabel": "1:32",
+      "likesBase": 950000,
+      "clipVideoId": "YQQn6i-96eY",
+      "tutorialVideoId": "2cD_0fRLvDM",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "dilbar-bollywood",
+      "title": "Dilbar Hook Step",
+      "song": "Dilbar",
+      "artist": "Satyameva Jayate",
+      "creatorHandle": "@signaturesteps",
+      "tutorialCreator": "Dhruvi Shah Dance",
+      "style": "Bollywood",
+      "difficulty": "Intermediate",
+      "bpm": 104,
+      "durationLabel": "1:04",
+      "likesBase": 28179,
+      "clipVideoId": "_nxxSpi2g2s",
+      "tutorialVideoId": "cLgp0Oqy8gE",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "jalebi-baby-punjabi",
+      "title": "Jalebi Baby Hook Step",
+      "song": "Jalebi Baby",
+      "artist": "Tesher",
+      "creatorHandle": "@dancewithmansi",
+      "tutorialCreator": "BFunk",
+      "style": "Punjabi",
+      "difficulty": "Beginner",
+      "bpm": 106,
+      "durationLabel": "0:59",
+      "likesBase": 320066,
+      "clipVideoId": "MVzQb1byQEo",
+      "tutorialVideoId": "sasUMpyuVpk",
+      "clipNote": "Verified Punjabi hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "first-class-bollywood",
+      "title": "First Class Hook Step",
+      "song": "First Class",
+      "artist": "Kalank",
+      "creatorHandle": "@yogijaintube",
+      "tutorialCreator": "Vicky Patel Dance",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 122,
+      "durationLabel": "1:01",
+      "likesBase": 12000,
+      "clipVideoId": "cEMugkeH2Uo",
+      "tutorialVideoId": "w1W67KI8AQ8",
       "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
       "isGem": true,
       "counts": [
