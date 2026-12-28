@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-26T08:31:28.812034Z",
-  "count": 62,
+  "updatedAt": "2026-12-28T08:31:28.353768Z",
+  "count": 66,
   "items": [
     {
       "id": "kala-chashma",
@@ -2152,6 +2152,146 @@
       "likesBase": 12000,
       "clipVideoId": "cEMugkeH2Uo",
       "tutorialVideoId": "w1W67KI8AQ8",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "chuttamalle-south-indian",
+      "title": "Chuttamalle Hook Step",
+      "song": "Chuttamalle",
+      "artist": "Devara",
+      "creatorHandle": "@yuvrajsinghchandra",
+      "tutorialCreator": "U.S The Dance Studio",
+      "style": "South Indian",
+      "difficulty": "Beginner",
+      "bpm": 112,
+      "durationLabel": "0:46",
+      "likesBase": 84029,
+      "clipVideoId": "ZYeYc9IQK-8",
+      "tutorialVideoId": "yyyaUtgmz2c",
+      "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "kamariya-bollywood",
+      "title": "Kamariya Hook Step",
+      "song": "Kamariya",
+      "artist": "Stree",
+      "creatorHandle": "@dancewithchetan",
+      "tutorialCreator": "Kaveri Dance Choreography",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 120,
+      "durationLabel": "1:27",
+      "likesBase": 193788,
+      "clipVideoId": "fUxNXKSLbow",
+      "tutorialVideoId": "CR_jljofnCk",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "makhna-bollywood",
+      "title": "Makhna Hook Step",
+      "song": "Makhna",
+      "artist": "Drive",
+      "creatorHandle": "@nakhraindia",
+      "tutorialCreator": "Nakhra India",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 116,
+      "durationLabel": "1:21",
+      "likesBase": 950000,
+      "clipVideoId": "gNCPrTGU6GI",
+      "tutorialVideoId": "WlMggdrGq8w",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "soni-soni-bollywood",
+      "title": "Soni Soni Hook Step",
+      "song": "Soni Soni",
+      "artist": "Ishq Vishk Rebound",
+      "creatorHandle": "@thestarguys",
+      "tutorialCreator": "Ajay Poptron Tutorial",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 118,
+      "durationLabel": "1:08",
+      "likesBase": 12000,
+      "clipVideoId": "Ity2bJ6LIs8",
+      "tutorialVideoId": "SX85z4hrk-k",
       "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
       "isGem": true,
       "counts": [
