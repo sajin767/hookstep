@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-28T14:32:01.513790Z",
-  "count": 71,
+  "updatedAt": "2026-12-28T20:31:17.129163Z",
+  "count": 75,
   "items": [
     {
       "id": "kala-chashma",
@@ -2468,6 +2468,146 @@
       "clipVideoId": "xxjGLEIEcCc",
       "tutorialVideoId": "OUwmnChXlgk",
       "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "jimikki-kammal-south-indian",
+      "title": "Jimikki Kammal Hook Step",
+      "song": "Jimikki Kammal",
+      "artist": "Velipadinte Pusthakam",
+      "creatorHandle": "@teamnaach",
+      "tutorialCreator": "AJ DanceFit ",
+      "style": "South Indian",
+      "difficulty": "Beginner",
+      "bpm": 124,
+      "durationLabel": "1:35",
+      "likesBase": 837307,
+      "clipVideoId": "kMpB0qwHvyg",
+      "tutorialVideoId": "l-VDx2WbSV0",
+      "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "besharam-rang-bollywood",
+      "title": "Besharam Rang Hook Step",
+      "song": "Besharam Rang",
+      "artist": "Pathaan",
+      "creatorHandle": "@sanketpanchal",
+      "tutorialCreator": "Ajay Poptron Tutorial",
+      "style": "Bollywood",
+      "difficulty": "Intermediate",
+      "bpm": 116,
+      "durationLabel": "1:20",
+      "likesBase": 12000,
+      "clipVideoId": "Ed6T2n-bdyQ",
+      "tutorialVideoId": "qjXRFeFHiRI",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "criss-cross-hip-hop",
+      "title": "Criss Cross Hook Step",
+      "song": "Criss Cross",
+      "artist": "Hip-Hop Foundation",
+      "creatorHandle": "@deniskulikov",
+      "tutorialCreator": "MihranTV",
+      "style": "Hip-Hop",
+      "difficulty": "Beginner",
+      "bpm": 108,
+      "durationLabel": "0:18",
+      "likesBase": 12000,
+      "clipVideoId": "chrEmNtKIgY",
+      "tutorialVideoId": "eg-3ybiL6UI",
+      "clipNote": "Verified Hip-Hop hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "omg-k-pop",
+      "title": "OMG Hook Step",
+      "song": "OMG",
+      "artist": "NewJeans",
+      "creatorHandle": "@nonikirma",
+      "tutorialCreator": "Kathleen Carm",
+      "style": "K-Pop",
+      "difficulty": "Intermediate",
+      "bpm": 127,
+      "durationLabel": "0:33",
+      "likesBase": 12000,
+      "clipVideoId": "IHbG_a_RKfE",
+      "tutorialVideoId": "qQneT_q6GCg",
+      "clipNote": "Verified K-Pop hook step paired with a step-by-step tutorial.",
       "isGem": true,
       "counts": [
         {
