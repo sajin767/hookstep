@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-29T03:49:46.097261Z",
-  "count": 78,
+  "updatedAt": "2026-12-29T16:21:10.809589Z",
+  "count": 81,
   "items": [
     {
       "id": "kala-chashma",
@@ -2714,6 +2714,111 @@
       "tutorialVideoId": "FA2nur59ctA",
       "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
       "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "london-thumakda-bollywood",
+      "title": "London Thumakda Hook Step",
+      "song": "London Thumakda",
+      "artist": "Queen",
+      "creatorHandle": "@dancewithids",
+      "tutorialCreator": "Dance With iDS",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 128,
+      "durationLabel": "1:05",
+      "likesBase": 950000,
+      "clipVideoId": "BeJO4LJ9PJQ",
+      "tutorialVideoId": "qeRiZnmEzho",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "dance-the-night-pop",
+      "title": "Dance The Night Hook Step",
+      "song": "Dance The Night",
+      "artist": "Dua Lipa",
+      "creatorHandle": "@beginnerdancetut",
+      "tutorialCreator": "Beginner Dance Tutorials",
+      "style": "Pop",
+      "difficulty": "Beginner",
+      "bpm": 110,
+      "durationLabel": "1:45",
+      "likesBase": 15505,
+      "clipVideoId": "vmUxyG9fZjw",
+      "tutorialVideoId": "9vrLtsOWg6g",
+      "clipNote": "Verified Pop dance choreography from Dua Lipa's 'Dance The Night' paired with its companion step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "tyla-jump-afrobeats",
+      "title": "Tyla Jump Hook Step",
+      "song": "Tyla Jump",
+      "artist": "Tyla",
+      "creatorHandle": "@anabensig",
+      "tutorialCreator": "Ana Bensig",
+      "style": "Afrobeats",
+      "difficulty": "Intermediate",
+      "bpm": 114,
+      "durationLabel": "0:12",
+      "likesBase": 79941,
+      "clipVideoId": "owPNgLb6h9E",
+      "tutorialVideoId": "rA-Rnj_DmuM",
+      "clipNote": "Verified Afrobeats short dance cover of Tyla's 'Jump' paired with the same creator's step-by-step tutorial.",
+      "isGem": false,
       "counts": [
         {
           "count": "1 - 2",
