@@ -6,3 +6,7 @@ test-results
 playwright-report
 __pycache__/
 *.pyc
+android/key.properties
+*.jks
+*.keystore
+*.aab

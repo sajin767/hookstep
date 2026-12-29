@@ -1,8 +1,8 @@
 name: Refresh Hookstep Catalog
 
+# Schedule disabled: the autonomous Hookstep Clip Factory maintains public/catalog.json
+# with strict embed/match verification. Manual runs remain available with a shrink-guard.
 on:
-  schedule:
-    - cron: '0 4 * * 1' # Every Monday at 04:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -16,11 +16,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Record current catalog count
+        id: prev
+        run: |
+          count=$(python -c "import json; print(len(json.load(open('public/catalog.json')).get('items', [])))")
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "Previous catalog count: $count"
       - name: Install yt-dlp
         run: pip install --upgrade yt-dlp
-      - name: Refresh and verify catalog
+      - name: Refresh and verify catalog (with shrink-guard)
         run: |
           python scripts/refresh-catalog.py
+          new_count=$(python -c "import json; print(len(json.load(open('public/catalog.json')).get('items', [])))")
+          prev_count="${{ steps.prev.outputs.count }}"
+          echo "New catalog count: $new_count (previous: $prev_count)"
+          if [ "$new_count" -lt "$prev_count" ]; then
+            echo "::error::Refusing to overwrite catalog: count dropped from $prev_count to $new_count."
+            git checkout -- public/catalog.json
+            exit 1
+          fi
           cp public/catalog.json src/data/catalog.json
       - name: Commit updated catalog
         run: |

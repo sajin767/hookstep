@@ -22,7 +22,7 @@ A TikTok / Instagram Reels-style web and Android app dedicated exclusively to **
 - **Practice Tools:** Slow-mo speed control (`0.5×` / `0.75×` / `1×`), A-B section looping, persistent Mirror Mode (`scaleX(-1)`), tap-to-highlight 8-count cues, tempo-synced BPM indicator, Like / Save / Mark Learned persistence (`localStorage`), Share deep-links (`#step=id`), and Mute sync (pauses hidden video automatically).
 - **Android Native Polish:** Hardware Back button navigation, keep-screen-on while practicing, subtle native haptics, silent tutorial preloading, and auto-skip for unplayable embeds (with a toggle in Filter).
 - **Add Your Own Hook Step:** Paste any YouTube or Shorts clip + tutorial URL right from the `+` button.
-- **58 Verified Hook Steps:** Curated Bollywood, South Indian, Punjabi, K-Pop, Hip-Hop, Pop, and Afrobeats dance clips paired with matching step-by-step tutorials (continuously refreshed in `public/catalog.json`).
+- **81 Verified Hook Steps:** Curated Bollywood, South Indian, Punjabi, K-Pop, Hip-Hop, Pop, and Afrobeats dance clips paired with matching step-by-step tutorials (continuously refreshed in `public/catalog.json`).
 
 ## Run Locally
 ```bash
