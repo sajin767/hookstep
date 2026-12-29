@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-28T20:31:17.129163Z",
-  "count": 75,
+  "updatedAt": "2026-12-29T03:49:46.097261Z",
+  "count": 78,
   "items": [
     {
       "id": "kala-chashma",
@@ -2608,6 +2608,111 @@
       "clipVideoId": "IHbG_a_RKfE",
       "tutorialVideoId": "qQneT_q6GCg",
       "clipNote": "Verified K-Pop hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "twist-bollywood",
+      "title": "Twist Hook Step",
+      "song": "Twist",
+      "artist": "Love Aaj Kal",
+      "creatorHandle": "@boomoveschoreograp",
+      "tutorialCreator": "The Evolution Dance And Events Studio",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 128,
+      "durationLabel": "1:18",
+      "likesBase": 12000,
+      "clipVideoId": "EqY8KwGFTRA",
+      "tutorialVideoId": "snO59T0W85k",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "balam-pichkari-bollywood",
+      "title": "Balam Pichkari Hook Step",
+      "song": "Balam Pichkari",
+      "artist": "Yeh Jawaani Hai Deewani",
+      "creatorHandle": "@gmdancecentre",
+      "tutorialCreator": "Parveen Sharma",
+      "style": "Bollywood",
+      "difficulty": "Beginner",
+      "bpm": 124,
+      "durationLabel": "1:25",
+      "likesBase": 131866,
+      "clipVideoId": "zlDRkktZUGI",
+      "tutorialVideoId": "Axd6hq7CFvQ",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "ranjithame-south-indian",
+      "title": "Ranjithame Hook Step",
+      "song": "Ranjithame",
+      "artist": "Varisu",
+      "creatorHandle": "@nklittledance",
+      "tutorialCreator": "ASquare Crew",
+      "style": "South Indian",
+      "difficulty": "Intermediate",
+      "bpm": 122,
+      "durationLabel": "0:33",
+      "likesBase": 12000,
+      "clipVideoId": "qByYgahvq2I",
+      "tutorialVideoId": "FA2nur59ctA",
+      "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
       "isGem": true,
       "counts": [
         {
