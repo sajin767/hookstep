@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-29T16:21:10.809589Z",
-  "count": 81,
+  "updatedAt": "2026-12-29T20:30:27.647702Z",
+  "count": 82,
   "items": [
     {
       "id": "kala-chashma",
@@ -2818,6 +2818,41 @@
       "clipVideoId": "owPNgLb6h9E",
       "tutorialVideoId": "rA-Rnj_DmuM",
       "clipNote": "Verified Afrobeats short dance cover of Tyla's 'Jump' paired with the same creator's step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "excuses-punjabi",
+      "title": "Excuses Hook Step",
+      "song": "Excuses",
+      "artist": "AP Dhillon",
+      "creatorHandle": "@heenakumari",
+      "tutorialCreator": "G M Dance Centre",
+      "style": "Punjabi",
+      "difficulty": "Beginner",
+      "bpm": 104,
+      "durationLabel": "1:11",
+      "likesBase": 62833,
+      "clipVideoId": "tT0RL-ZNv44",
+      "tutorialVideoId": "2XtL9KirV-0",
+      "clipNote": "Verified Punjabi hook step paired with a step-by-step tutorial.",
       "isGem": false,
       "counts": [
         {
