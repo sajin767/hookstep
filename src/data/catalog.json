@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-29T20:30:27.647702Z",
-  "count": 82,
+  "updatedAt": "2026-12-30T18:30:57.533274Z",
+  "count": 84,
   "items": [
     {
       "id": "kala-chashma",
@@ -2853,6 +2853,76 @@
       "clipVideoId": "tT0RL-ZNv44",
       "tutorialVideoId": "2XtL9KirV-0",
       "clipNote": "Verified Punjabi hook step paired with a step-by-step tutorial.",
+      "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "as-it-was-pop",
+      "title": "As It Was Hook Step",
+      "song": "As It Was",
+      "artist": "Harry Styles",
+      "creatorHandle": "@khofranky",
+      "tutorialCreator": "Abraar Bawazeer",
+      "style": "Pop",
+      "difficulty": "Beginner",
+      "bpm": 174,
+      "durationLabel": "1:15",
+      "likesBase": 12000,
+      "clipVideoId": "R5wwwAHwoK8",
+      "tutorialVideoId": "PDo2Kt4zUyA",
+      "clipNote": "Verified Pop dance choreography to Harry Styles' 'As It Was' paired with an easy step-by-step TikTok tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "nashe-si-chadh-gayi-bollywood",
+      "title": "Nashe Si Chadh Gayi Hook Step",
+      "song": "Nashe Si Chadh Gayi",
+      "artist": "Befikre",
+      "creatorHandle": "@dancewithids",
+      "tutorialCreator": "The Movers",
+      "style": "Bollywood",
+      "difficulty": "Intermediate",
+      "bpm": 126,
+      "durationLabel": "1:18",
+      "likesBase": 14587,
+      "clipVideoId": "-I_UTkZeg2k",
+      "tutorialVideoId": "TWb6eumOx88",
+      "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
       "isGem": false,
       "counts": [
         {
