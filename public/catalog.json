@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-30T18:30:57.533274Z",
-  "count": 84,
+  "updatedAt": "2026-12-30T20:30:27.177763Z",
+  "count": 85,
   "items": [
     {
       "id": "kala-chashma",
@@ -2924,6 +2924,41 @@
       "tutorialVideoId": "TWb6eumOx88",
       "clipNote": "Verified Bollywood hook step paired with a step-by-step tutorial.",
       "isGem": false,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "naa-ready-south-indian",
+      "title": "Naa Ready Hook Step",
+      "song": "Naa Ready",
+      "artist": "Leo",
+      "creatorHandle": "@senzxdanceclass",
+      "tutorialCreator": "ASquare Crew",
+      "style": "South Indian",
+      "difficulty": "Sharp",
+      "bpm": 130,
+      "durationLabel": "0:25",
+      "likesBase": 12000,
+      "clipVideoId": "opGPDOkeOUI",
+      "tutorialVideoId": "N52sf5uZqCA",
+      "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
+      "isGem": true,
       "counts": [
         {
           "count": "1 - 2",
