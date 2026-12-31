@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-30T20:30:27.177763Z",
-  "count": 85,
+  "updatedAt": "2026-12-31T04:05:54.765647Z",
+  "count": 86,
   "items": [
     {
       "id": "kala-chashma",
@@ -2958,6 +2958,41 @@
       "clipVideoId": "opGPDOkeOUI",
       "tutorialVideoId": "N52sf5uZqCA",
       "clipNote": "Verified South Indian hook step paired with a step-by-step tutorial.",
+      "isGem": true,
+      "counts": [
+        {
+          "count": "1 - 2",
+          "cue": "Watch the tutorial once slowly to lock the opening weight shift."
+        },
+        {
+          "count": "3 - 4",
+          "cue": "Nail the footwork alone before layering arms."
+        },
+        {
+          "count": "5 - 6",
+          "cue": "Add the signature hand/shoulder hit right on the snare."
+        },
+        {
+          "count": "7 - 8",
+          "cue": "Toggle Mirror mode and loop the 8-count twice at tempo."
+        }
+      ]
+    },
+    {
+      "id": "mantra-k-pop",
+      "title": "Mantra Hook Step",
+      "song": "Mantra",
+      "artist": "JENNIE",
+      "creatorHandle": "@manjali",
+      "tutorialCreator": "Ellen and Brian",
+      "style": "K-Pop",
+      "difficulty": "Intermediate",
+      "bpm": 117,
+      "durationLabel": "0:30",
+      "likesBase": 12000,
+      "clipVideoId": "8J9gEBqzSJ0",
+      "tutorialVideoId": "CwyKl6KKeSA",
+      "clipNote": "Verified K-Pop chorus dance cover of JENNIE's 'Mantra' paired with Ellen and Brian's mirrored step-by-step tutorial.",
       "isGem": true,
       "counts": [
         {
